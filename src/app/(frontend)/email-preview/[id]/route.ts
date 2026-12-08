@@ -8,6 +8,7 @@ import {
   type CustomEmailLike,
 } from "@/lib/custom-email";
 import { escapeHtml } from "@/lib/email-branding";
+import { attachmentPreviewHtml, withAttachmentPreview } from "@/lib/email-attachments";
 
 /** Stand-in first name so the preview shows {name} filled in. */
 const SAMPLE_NAME = "Ada";
@@ -52,12 +53,14 @@ export async function GET(
     <strong>PREVIEW &mdash; nothing has been sent.</strong> Subject line: &ldquo;${escapeHtml(String(doc.subject ?? ""))}&rdquo;<br>
     {name} is shown here as &ldquo;${SAMPLE_NAME}&rdquo;. Each subscriber sees their own first name instead (or &ldquo;${NAME_FALLBACK}&rdquo; if we don&#39;t have their name).
   </div>`;
-  const html =
+  const html = withAttachmentPreview(
     banner +
-    renderCustomEmail({
-      ...(await buildCustomEmailArgs(doc as CustomEmailLike, payload)),
-      name: SAMPLE_NAME,
-    });
+      renderCustomEmail({
+        ...(await buildCustomEmailArgs(doc as CustomEmailLike, payload)),
+        name: SAMPLE_NAME,
+      }),
+    await attachmentPreviewHtml(doc as Record<string, unknown>, payload),
+  );
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",

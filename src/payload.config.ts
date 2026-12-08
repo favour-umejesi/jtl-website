@@ -17,6 +17,7 @@ import { Testimonials } from "./collections/Testimonials";
 import { Partners } from "./collections/Partners";
 import { TeamMembers } from "./collections/TeamMembers";
 import { Reports } from "./collections/Reports";
+import { EmailFiles } from "./collections/EmailFiles";
 import { DonatePage } from "./globals/DonatePage";
 import { Settings } from "./globals/Settings";
 import { SubscribeEmail } from "./globals/SubscribeEmail";
@@ -35,7 +36,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, Media, Posts, Blogs, Emails, Subscribers, Testimonials, Partners, TeamMembers, Reports],
+  collections: [Users, Media, Posts, Blogs, Emails, Subscribers, Testimonials, Partners, TeamMembers, Reports, EmailFiles],
   globals: [Settings, SubscribeEmail, DonatePage],
   // Keeps the Delete/Restore "Actions" column visible in every list, even for
   // users whose saved column layout predates it (see src/lib/trash.ts).
@@ -95,6 +96,7 @@ export default buildConfig({
       collections: {
         media: { adapter: neonMediaAdapter, disableLocalStorage: true, prefix: "" },
         reports: { adapter: neonMediaAdapter, disableLocalStorage: true },
+        "email-files": { adapter: neonMediaAdapter, disableLocalStorage: true },
       },
     }),
   ],

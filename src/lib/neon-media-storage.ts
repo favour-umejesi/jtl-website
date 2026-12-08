@@ -59,8 +59,17 @@ const db = (payload: Payload): QueryClient =>
 // upload collections (e.g. reports) are keyed "<slug>/<filename>", since
 // Payload only keeps filenames unique within one collection. Their static
 // fallback is public/<slug>/, e.g. public/reports/.
+/**
+ * Collections whose files are only for signed-in admins (see EmailFiles.ts).
+ * Their responses must never be cached publicly: the CDN would then hand a
+ * file to anyone with its link, skipping the access check.
+ */
+const PRIVATE_COLLECTIONS = new Set(["email-files"]);
+const PRIVATE_CACHE_CONTROL = "private, no-store";
+
 export const neonMediaAdapter: Adapter = ({ collection }) => {
   const slug = collection.slug;
+  const cacheControl = PRIVATE_COLLECTIONS.has(slug) ? PRIVATE_CACHE_CONTROL : MEDIA_CACHE_CONTROL;
   const key = (filename: string) => (slug === "media" ? filename : `${slug}/${filename}`);
   return {
   name: "neon-postgres",
@@ -109,7 +118,7 @@ export const neonMediaAdapter: Adapter = ({ collection }) => {
       });
       return new Response(body, {
         headers: {
-          "Cache-Control": MEDIA_CACHE_CONTROL,
+          "Cache-Control": cacheControl,
           "Content-Length": String(bytes.byteLength),
           "Content-Type": row.mime_type,
         },
@@ -136,6 +145,9 @@ export const neonMediaAdapter: Adapter = ({ collection }) => {
     // File in git-tracked public/<slug> (e.g. public/media): hand off to the static/CDN
     // layer. 307 (not 308) so browsers honor the TTL instead of caching the
     // redirect forever.
+    if (PRIVATE_COLLECTIONS.has(slug)) {
+      return new Response("Not found", { status: 404, headers: { "Cache-Control": PRIVATE_CACHE_CONTROL } });
+    }
     return new Response(null, {
       status: 307,
       headers: {
@@ -175,4 +187,23 @@ async function readPublicFile(
   } catch {
     return null;
   }
+}
+
+/**
+ * A stored upload's bytes, read straight from media_blobs (server-side, no
+ * access check: callers decide who gets them). Null if the file isn't in the
+ * table, e.g. one that lives in public/<slug>.
+ */
+export async function readStoredFile(
+  payload: Payload,
+  slug: string,
+  filename: string,
+): Promise<{ bytes: Buffer; mimeType: string } | null> {
+  const { rows } = await db(payload).query(
+    "select mime_type, data from media_blobs where filename = $1",
+    [slug === "media" ? filename : `${slug}/${filename}`],
+  );
+  if (!rows.length) return null;
+  const row = rows[0] as { data: Buffer; mime_type: string };
+  return { bytes: Buffer.from(row.data), mimeType: row.mime_type };
 }

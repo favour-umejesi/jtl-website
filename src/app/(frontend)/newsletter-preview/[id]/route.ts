@@ -6,6 +6,7 @@ import {
   renderNewsletterEmail,
   type BlogLike,
 } from "@/lib/newsletter-email";
+import { attachmentPreviewHtml, withAttachmentPreview } from "@/lib/email-attachments";
 
 /**
  * Preview of a blog newsletter, exactly as it would be emailed to
@@ -42,8 +43,12 @@ export async function GET(
   }
   if (!doc) return new Response("Blog not found.", { status: 404 });
 
-  const html = renderNewsletterEmail(
-    await buildNewsletterArgs(doc as BlogLike, payload),
+  const html = withAttachmentPreview(
+    renderNewsletterEmail(await buildNewsletterArgs(doc as BlogLike, payload)),
+    // Only when it will actually be emailed with the report attached.
+    doc.sendToSubscribers
+      ? await attachmentPreviewHtml(doc as Record<string, unknown>, payload)
+      : "",
   );
   return new Response(html, {
     headers: {

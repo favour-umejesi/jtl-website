@@ -14,7 +14,7 @@ import {
   type AudienceDoc,
   type Recipient,
 } from "./subscriber-mailer";
-import type { EmailAttachment } from "./report-attachment";
+import { AttachmentError, type EmailAttachment } from "./email-attachments";
 
 /**
  * "Emailed once, then locked" — shared by Newsletters (Blogs.ts) and Custom
@@ -196,7 +196,9 @@ export function sendOnce(config: SendOnceConfig): {
         await release(
           payload,
           id,
-          `Not sent. The attached camp report couldn’t be loaded. Click ${retryVerb} to try again, or remove the attachment.`,
+          err instanceof AttachmentError
+            ? `Not sent. ${err.message} Then click ${retryVerb} to try again.`
+            : `Not sent. The attachments couldn’t be loaded just now. Click ${retryVerb} to try again in a few minutes.`,
           req,
         );
         return;

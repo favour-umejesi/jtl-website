@@ -1,11 +1,11 @@
 import type { Payload } from "payload";
-import type { EmailAttachment } from "./report-attachment";
+import type { EmailAttachment } from "./email-attachments";
 import { unsubscribeUrl } from "./unsubscribe";
 
 /**
  * Bulk sending to the mailing list, shared by Newsletters (Blogs.ts) and
  * Custom Emails (Emails.ts). Both collections carry the same audience fields
- * — `sendTo` ("all" | "groups" | "selected"), `sendToGroups` and
+ * — `sendTo` ("all" | "groups" | "allExcept" | "selected"), `sendToGroups` and
  * `selectedSubscribers` (see subscriber-groups.ts) — so picking the
  * recipients and looping over them lives here once.
  */
@@ -25,24 +25,43 @@ export type AudienceDoc = {
     | null;
 };
 
-/** Everyone on the list, everyone in the chosen groups, or only the hand-picked subscribers. */
+/**
+ * Everyone on the list, everyone in the chosen groups, everyone except the
+ * chosen groups, or only the hand-picked subscribers.
+ */
 export async function resolveRecipients(
   doc: AudienceDoc,
   payload: Payload,
 ): Promise<Recipient[]> {
+  const chosenGroups = Array.isArray(doc.sendToGroups)
+    ? doc.sendToGroups.filter((g): g is string => typeof g === "string")
+    : [];
+  // Left out of "Everyone except": anyone in a chosen group. Found by a
+  // separate query and subtracted, because "not in" on a multi-value field
+  // would also drop subscribers who have no groups at all.
+  let excluded = new Set<string>();
+  const excludedEmails = new Set<string>();
   let where = undefined;
-  if (doc.sendTo === "selected") {
+  if (doc.sendTo === "allExcept") {
+    if (!chosenGroups.length) return [];
+    const { docs } = await payload.find({
+      collection: "subscribers",
+      where: { groups: { in: chosenGroups } },
+      pagination: false,
+      depth: 0,
+    });
+    excluded = new Set(docs.map((s) => String(s.id)));
+    // Two records can share an address: leave the address out too.
+    for (const s of docs) excludedEmails.add(String(s.email ?? "").trim().toLowerCase());
+  } else if (doc.sendTo === "selected") {
     const ids = (doc.selectedSubscribers ?? [])
       .map((s) => (typeof s === "object" ? s.id : s))
       .filter((id): id is number | string => id != null);
     if (!ids.length) return [];
     where = { id: { in: ids } };
   } else if (doc.sendTo === "groups") {
-    const groups = Array.isArray(doc.sendToGroups)
-      ? doc.sendToGroups.filter((g): g is string => typeof g === "string")
-      : [];
-    if (!groups.length) return [];
-    where = { groups: { in: groups } };
+    if (!chosenGroups.length) return [];
+    where = { groups: { in: chosenGroups } };
   }
   const { docs } = await payload.find({
     collection: "subscribers",
@@ -54,6 +73,7 @@ export async function resolveRecipients(
   // (e.g. one who is in two of the chosen groups).
   const seen = new Set<string>();
   return docs
+    .filter((s) => !excluded.has(String(s.id)))
     .map((s) => ({
       id: s.id,
       email: String(s.email ?? "").trim(),
@@ -61,7 +81,7 @@ export async function resolveRecipients(
     }))
     .filter((s) => {
       const key = s.email.toLowerCase();
-      if (!key || seen.has(key)) return false;
+      if (!key || seen.has(key) || excludedEmails.has(key)) return false;
       seen.add(key);
       return true;
     });

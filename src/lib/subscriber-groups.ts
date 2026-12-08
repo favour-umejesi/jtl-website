@@ -8,6 +8,9 @@ import type { Field } from "payload";
  */
 export const SUBSCRIBER_GROUPS = [{ label: "Donor", value: "donor" }];
 
+/** "Send to" options that use the Groups picker. */
+const usesGroups = (sendTo: unknown) => sendTo === "groups" || sendTo === "allExcept";
+
 /** The `groups` field on a subscriber. */
 export const subscriberGroupsField: Field = {
   name: "groups",
@@ -22,7 +25,8 @@ export const subscriberGroupsField: Field = {
 
 /**
  * The "Send to" audience fields shared by Newsletters and Custom Emails:
- * everyone, one or more groups, or hand-picked subscribers. `show` adds an
+ * everyone, one or more groups, everyone except one or more groups (e.g.
+ * everyone who isn't a donor), or hand-picked subscribers. `show` adds an
  * extra condition (Newsletters hide them when "Send to subscribers" is off).
  */
 export function audienceFields(
@@ -37,6 +41,7 @@ export function audienceFields(
       options: [
         { label: "All subscribers", value: "all" },
         { label: "Subscribers in a group (e.g. Donors)", value: "groups" },
+        { label: "Everyone except a group (e.g. everyone but Donors)", value: "allExcept" },
         { label: "Only selected subscribers", value: "selected" },
       ],
       admin: { position: "sidebar", condition: (data) => show(data) },
@@ -49,13 +54,14 @@ export function audienceFields(
       options: SUBSCRIBER_GROUPS,
       validate: (value: unknown, { siblingData }: { siblingData: unknown }) =>
         !show(siblingData as Record<string, unknown>) ||
-        (siblingData as { sendTo?: string })?.sendTo !== "groups" ||
+        !usesGroups((siblingData as { sendTo?: string })?.sendTo) ||
         (Array.isArray(value) && value.length > 0) ||
         "Pick at least one group, or choose another “Send to” option.",
       admin: {
         position: "sidebar",
-        condition: (data) => show(data) && data?.sendTo === "groups",
-        description: "Everyone labelled with any of these groups receives it.",
+        condition: (data) => show(data) && usesGroups(data?.sendTo),
+        description:
+          "“In a group”: everyone in these groups receives it. “Everyone except”: everyone in these groups is left out, and all other subscribers receive it.",
       },
     },
     {
