@@ -13,6 +13,8 @@ import {
   childSponsorshipCopy,
   joinUs,
   posts,
+  reports,
+  reportsPage,
 } from "./content";
 
 export type SearchDoc = {
@@ -49,6 +51,18 @@ export const searchIndex: SearchDoc[] = [
     excerpt: ourWork.header.intro,
     keywords: join([ourWork.header.title, ourWork.header.intro, ...ourWork.pillars.map((p) => `${p.title} ${p.body}`), ...ourWork.camps.map((c) => `${c.name} ${c.body}`)]),
   },
+  {
+    title: "Camp Reports",
+    href: "/reports",
+    excerpt: reportsPage.header.intro,
+    keywords: join([reportsPage.header.title, reportsPage.header.intro, "report impact pdf", ...reports.map((r) => `${r.title} ${r.summary}`)]),
+  },
+  ...reports.map((r) => ({
+    title: r.title,
+    href: `/reports/${r.slug}`,
+    excerpt: r.summary,
+    keywords: join([r.title, r.summary, r.deck, r.imageCaption, r.bodyHeading, ...r.paragraphs, ...r.tags, "camp report pdf"]),
+  })),
   {
     title: "Impact",
     href: "/impact",

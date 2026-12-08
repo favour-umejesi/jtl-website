@@ -254,6 +254,7 @@ export const ourWork = {
       name: "MathLove Camp",
       meta: "August 3–28, 2026",
       body: "A four-week camp that made mathematics engaging for children with little or no access to formal schooling.",
+      report: { label: "Read the 2026 camp report", href: "/reports/mathlove-camp-2026" },
     },
   ],
 };
@@ -503,4 +504,79 @@ export const newsEvent = {
   title: "MathLove Camp 2026",
   body: "A four-week summer camp that made mathematics engaging for children with restricted or no access to formal schooling, building foundational skills that last.",
   image: "/images/building-blocks.jpg",
+  report: { label: "Read the camp report", href: "/reports/mathlove-camp-2026" },
 };
+
+export const reportsPage = {
+  header: {
+    eyebrow: "Camp Reports",
+    title: "What our camps achieved",
+    intro:
+      "Every summer we share what happened at camp: what the children learned and what changed for them.",
+  },
+};
+
+export type ReportPerson = { name: string; role: string; photo?: string };
+
+/** A camp report, as shown on /reports and its own page /reports/<slug>. */
+export type Report = {
+  slug: string;
+  title: string;
+  year: number;
+  /** "December 8, 2026" */
+  publishedDate: string;
+  dates: string;
+  location: string;
+  summary: string;
+  image?: string;
+  /** Pixel size of `image`, so it shows whole at its own shape. */
+  imageSize?: { width: number; height: number };
+  imageCaption: string;
+  writer?: ReportPerson;
+  tags: string[];
+  deck: string;
+  bodyHeading: string;
+  /** Rich text from the CMS; null in the static fallback, which uses `paragraphs`. */
+  body: unknown;
+  paragraphs: string[];
+  related?: { title: string; href: string; date: string };
+  cover?: string;
+  file: string;
+};
+
+/** Fallback for the Reports pages when the CMS is unreachable or empty. */
+export const reports: Report[] = [
+  {
+    slug: "mathlove-camp-2026",
+    title: "JTL MathLove Camp 2026 Report",
+    year: 2026,
+    publishedDate: "December 8, 2026",
+    dates: "August 3–28, 2026",
+    location: "Kwali, Abuja",
+    summary:
+      "Four weeks of making mathematics meaningful, practical and fun for 21 children, many of whom had never been in a classroom. Read what they learned and how we measured success.",
+    image: "/reports/mathlove-camp-2026-group.jpg",
+    imageSize: { width: 2390, height: 1062 },
+    imageCaption:
+      "MathLove campers and staff in Kwali. 20 of 21 graduated, 7 won full scholarships, and 95% now enjoy math more.",
+    writer: { name: "Darasimi Ikuyetijo", role: "Article Writer", photo: "/media/darasimi.jpg" },
+    tags: ["Camps", "Scholarships"],
+    deck: "Our 2026 camp report shares how four weeks of MathLove helped 21 children in Kwali see math, and school, differently.",
+    bodyHeading: "Making math meaningful",
+    body: null,
+    paragraphs: [
+      "MathLove is JTL’s second camp. It grew out of something we saw at Peace Camp in 2025: many children believed you were either born good at math or you weren’t, and that belief was holding them back.",
+      "For four weeks in August, 21 children in Kwali learned numbers with stones, sticks and bottle caps, practised addition and subtraction through everyday stories, and discovered multiplication by sharing things out in equal groups.",
+      "In the final week, the camp became a marketplace. Children bought and sold with paper money and counted their profits, and it quickly became everyone’s favourite activity.",
+      "We met every parent on the first day to talk about the camp and why school matters. By the end, 20 children had graduated and 7 had earned full-ride scholarships covering six years of elementary school.",
+      "Thank you to our staff, volunteers, partners and supporters who made MathLove possible, and to the families who trusted us with their children. The full report below tells the whole story.",
+    ],
+    related: {
+      title: "JTL’s 2nd summer camp: Empowering children through MathLove",
+      href: "/news/jtl-s-2nd-summer-camp-empowering-children-through-mathlove",
+      date: "November 21, 2026",
+    },
+    cover: "/reports/mathlove-camp-2026-cover.jpg",
+    file: "/reports/mathlove-camp-2026-report.pdf",
+  },
+];

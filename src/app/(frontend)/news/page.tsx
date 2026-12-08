@@ -30,6 +30,13 @@ export default async function NewsPage() {
             <p className="text-base leading-relaxed text-ink-soft">
               {newsEvent.body}
             </p>
+            <Link
+              href={newsEvent.report.href}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple underline-offset-4 hover:underline"
+            >
+              {newsEvent.report.label}
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
         </div>
       </Section>

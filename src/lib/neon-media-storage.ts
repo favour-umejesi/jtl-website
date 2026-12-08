@@ -55,7 +55,14 @@ type QueryClient = {
 const db = (payload: Payload): QueryClient =>
   (payload.db as unknown as { pool: QueryClient }).pool;
 
-export const neonMediaAdapter: Adapter = () => ({
+// Media files are keyed by bare filename (as they always have been); other
+// upload collections (e.g. reports) are keyed "<slug>/<filename>", since
+// Payload only keeps filenames unique within one collection. Their static
+// fallback is public/<slug>/, e.g. public/reports/.
+export const neonMediaAdapter: Adapter = ({ collection }) => {
+  const slug = collection.slug;
+  const key = (filename: string) => (slug === "media" ? filename : `${slug}/${filename}`);
+  return {
   name: "neon-postgres",
 
   handleUpload: async ({ file, req }) => {
@@ -69,18 +76,20 @@ export const neonMediaAdapter: Adapter = () => ({
              filesize = excluded.filesize,
              data = excluded.data,
              updated_at = now()`,
-      [file.filename, file.mimeType, file.buffer.byteLength, file.buffer],
+      [key(file.filename), file.mimeType, file.buffer.byteLength, file.buffer],
     );
   },
 
   handleDelete: async ({ filename, req }) => {
-    await db(req.payload).query("delete from media_blobs where filename = $1", [filename]);
+    await db(req.payload).query("delete from media_blobs where filename = $1", [
+      key(filename),
+    ]);
   },
 
   staticHandler: async (req, { params: { filename } }) => {
     const { rows } = await db(req.payload).query(
       "select mime_type, data from media_blobs where filename = $1",
-      [filename],
+      [key(filename)],
     );
 
     if (rows.length > 0) {
@@ -107,15 +116,63 @@ export const neonMediaAdapter: Adapter = () => ({
       });
     }
 
-    // Pre-existing file in git-tracked public/media: hand off to the static/CDN
+    // Local dev only: serve git-tracked public/<slug> files directly. The dev
+    // server's image optimizer (next/image) doesn't follow the redirect below,
+    // so legacy pictures showed as broken locally. Vercel's optimizer does
+    // follow it, and this branch is stripped from production builds.
+    if (process.env.NODE_ENV === "development") {
+      const local = await readPublicFile(slug, filename);
+      if (local) {
+        return new Response(new Uint8Array(local.bytes), {
+          headers: {
+            "Cache-Control": "no-store",
+            "Content-Length": String(local.bytes.byteLength),
+            "Content-Type": local.type,
+          },
+        });
+      }
+    }
+
+    // File in git-tracked public/<slug> (e.g. public/media): hand off to the static/CDN
     // layer. 307 (not 308) so browsers honor the TTL instead of caching the
     // redirect forever.
     return new Response(null, {
       status: 307,
       headers: {
         "Cache-Control": MEDIA_CACHE_CONTROL,
-        Location: `/media/${encodeURIComponent(filename)}`,
+        Location: `/${slug}/${encodeURIComponent(filename)}`,
       },
     });
   },
-});
+  };
+};
+
+const MIME: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  gif: "image/gif",
+  svg: "image/svg+xml",
+  avif: "image/avif",
+  pdf: "application/pdf",
+};
+
+/** Dev-only helper: read public/<slug>/<filename> if it exists. */
+async function readPublicFile(
+  slug: string,
+  filename: string,
+): Promise<{ bytes: Buffer; type: string } | null> {
+  const { readFile } = await import("node:fs/promises");
+  const path = await import("node:path");
+  const dir = path.join(/* turbopackIgnore: true */ process.cwd(), "public", slug);
+  const file = path.resolve(dir, filename);
+  if (!file.startsWith(dir + path.sep)) return null; // no ../ escapes
+  try {
+    const bytes = await readFile(file);
+    const ext = filename.split(".").pop()?.toLowerCase() ?? "";
+    return { bytes, type: MIME[ext] ?? "application/octet-stream" };
+  } catch {
+    return null;
+  }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -66,6 +67,15 @@ export default function OurWorkPage() {
                   <p className="text-base leading-relaxed text-ink-soft">
                     {camp.body}
                   </p>
+                  {camp.report && (
+                    <Link
+                      href={camp.report.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple underline-offset-4 hover:underline"
+                    >
+                      {camp.report.label}
+                      <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                  )}
                 </article>
               </StaggerItem>
             ))}

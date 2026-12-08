@@ -1,0 +1,2513 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Camp Reports",
+      "children": [
+        {
+          "type": "frame",
+          "id": "lsTkF",
+          "x": 0,
+          "y": -400,
+          "name": "Site Nav",
+          "reusable": true,
+          "width": 1440,
+          "height": 72,
+          "fill": "$surface",
+          "stroke": "#1e172610",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "padding": [
+            0,
+            152
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "NQQCk",
+              "name": "Logo Lockup",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "q4vUe",
+                  "name": "Logo Mark",
+                  "width": 56,
+                  "height": 56,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/jtl-logo.png",
+                    "mode": "cover"
+                  },
+                  "cornerRadius": 28
+                },
+                {
+                  "type": "frame",
+                  "id": "LmNAS",
+                  "name": "Wordmark",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dkYlV",
+                      "name": "Word JUSTICE",
+                      "fill": "$purple",
+                      "content": "JUSTICE",
+                      "lineHeight": 1.05,
+                      "fontFamily": "$font-heading",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PtQ1R",
+                      "name": "Word through",
+                      "fill": "$yellow",
+                      "content": "through",
+                      "lineHeight": 1.05,
+                      "fontFamily": "$font-heading",
+                      "fontSize": 15,
+                      "fontWeight": "normal",
+                      "fontStyle": "italic"
+                    },
+                    {
+                      "type": "text",
+                      "id": "QE77y",
+                      "name": "Word LITERACY",
+                      "fill": "$purple",
+                      "content": "LITERACY",
+                      "lineHeight": 1.05,
+                      "fontFamily": "$font-heading",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aDzgC",
+              "name": "Nav Links",
+              "gap": 36,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cYLZh",
+                  "name": "Nav ABOUT",
+                  "fill": "$ink-soft",
+                  "content": "ABOUT",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "BlLqk",
+                  "name": "Nav OUR WORK",
+                  "fill": "$ink-soft",
+                  "content": "OUR WORK",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "J0Hr3Y",
+                  "name": "Nav IMPACT",
+                  "fill": "$ink-soft",
+                  "content": "IMPACT",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "qMX51",
+                  "name": "Nav NEWS",
+                  "fill": "$ink-soft",
+                  "content": "NEWS",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "h76d3Z",
+                  "name": "Nav JOIN US",
+                  "fill": "$ink-soft",
+                  "content": "JOIN US",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "S632bQ",
+              "name": "Nav Actions",
+              "height": "fill_container",
+              "gap": 28,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "VREMr",
+                  "name": "Search Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "search",
+                  "library": "lucide",
+                  "fill": "$ink-soft"
+                },
+                {
+                  "type": "frame",
+                  "id": "O02qg2",
+                  "name": "Donate Block",
+                  "height": "fill_container",
+                  "fill": "$yellow",
+                  "padding": [
+                    0,
+                    30
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MIiSa",
+                      "name": "Donate Label",
+                      "fill": "$ink",
+                      "content": "Donate",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O3Wgi2",
+          "x": 0,
+          "y": -250,
+          "name": "Site Footer",
+          "reusable": true,
+          "width": 1440,
+          "fill": "$purple",
+          "stroke": "$yellow",
+          "strokeWidth": {
+            "top": 4
+          },
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "NTZXH",
+              "name": "Footer Main",
+              "width": "fill_container",
+              "padding": [
+                56,
+                152
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J21DZC",
+                  "name": "Footer Brand",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "EPirf",
+                      "name": "Footer Wordmark",
+                      "fill": "#ffffff",
+                      "content": "Justice through Literacy",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 20,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Onycw",
+                      "name": "Footer Blurb",
+                      "fill": "#ffffffb3",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Promoting access to education for children in Nigeria's rural communities through camps, scholarships, and mentorship.",
+                      "lineHeight": 1.6,
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KeEoD",
+                  "name": "Footer Col EXPLORE",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZJilJ",
+                      "name": "Col Head EXPLORE",
+                      "fill": "$yellow",
+                      "content": "EXPLORE",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "letterSpacing": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "j2JGeR",
+                      "name": "Col Item About",
+                      "fill": "#ffffffd9",
+                      "content": "About",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "G6AiQH",
+                      "name": "Col Item Our Work",
+                      "fill": "#ffffffd9",
+                      "content": "Our Work",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "AqlBT",
+                      "name": "Col Item Impact",
+                      "fill": "#ffffffd9",
+                      "content": "Impact",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "kaLfQ",
+                      "name": "Col Item News",
+                      "fill": "#ffffffd9",
+                      "content": "News",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fEAp0",
+                      "name": "Col Item Camp Reports",
+                      "fill": "#ffffffd9",
+                      "content": "Camp Reports",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jQ14N",
+                  "name": "Footer Col GET INVOLVED",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "k9EWDC",
+                      "name": "Col Head GET INVOLVED",
+                      "fill": "$yellow",
+                      "content": "GET INVOLVED",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "letterSpacing": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "I10Z6Q",
+                      "name": "Col Item Donate",
+                      "fill": "#ffffffd9",
+                      "content": "Donate",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yF0lO",
+                      "name": "Col Item Join Us",
+                      "fill": "#ffffffd9",
+                      "content": "Join Us",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xjIrO",
+                      "name": "Col Item Our Story",
+                      "fill": "#ffffffd9",
+                      "content": "Our Story",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HUUrb",
+                  "name": "Footer Col CONTACT",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "idrjN",
+                      "name": "Col Head CONTACT",
+                      "fill": "$yellow",
+                      "content": "CONTACT",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "letterSpacing": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "YHiHQ",
+                      "name": "Col Item Abuja, Nigeria",
+                      "fill": "#ffffffd9",
+                      "content": "Abuja, Nigeria",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "U8fmP",
+                      "name": "Col Item educatenigeriankids@gmail.com",
+                      "fill": "#ffffffd9",
+                      "content": "educatenigeriankids@gmail.com",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "r2iSUZ",
+                      "name": "Col Item 1-413-472-9711",
+                      "fill": "#ffffffd9",
+                      "content": "1-413-472-9711",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fnZyN",
+              "name": "Legal Bar",
+              "width": "fill_container",
+              "fill": "$surface",
+              "padding": [
+                18,
+                152
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NQNQQ",
+                  "name": "Copyright",
+                  "fill": "$ink-soft",
+                  "content": "© 2026 Justice Through Literacy. All rights reserved.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "HJwxF",
+                  "name": "Legal Links",
+                  "fill": "$ink-soft",
+                  "content": "Terms & Conditions     Privacy Policy     Refund Policy",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "AJdyF",
+          "x": 1560,
+          "y": 0,
+          "name": "Camp Reports Index",
+          "clip": true,
+          "width": 1440,
+          "fill": "$surface",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "zoyrI",
+              "type": "ref",
+              "ref": "lsTkF",
+              "name": "Nav",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "tVGj9",
+              "name": "Index Header",
+              "width": "fill_container",
+              "fill": "$purple",
+              "layout": "vertical",
+              "gap": 18,
+              "padding": [
+                88,
+                152,
+                80,
+                152
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "OZeKX",
+                  "name": "Index Eyebrow",
+                  "fill": "$yellow",
+                  "content": "CAMP REPORTS",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 2.4
+                },
+                {
+                  "type": "text",
+                  "id": "R0xlr",
+                  "name": "Index Title",
+                  "fill": "#ffffff",
+                  "content": "What our camps achieved",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 60,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "D1gdJ",
+                  "name": "Index Intro",
+                  "fill": "#ffffffcc",
+                  "textGrowth": "fixed-width",
+                  "width": 620,
+                  "content": "After every camp we share what happened: what the children learned, the results, and what comes next.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "z7fkE",
+              "name": "Latest Report",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                88,
+                152,
+                96,
+                152
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "eDOcG",
+                  "name": "Latest Eyebrow",
+                  "fill": "$purple",
+                  "content": "LATEST REPORT",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "letterSpacing": 2.4
+                },
+                {
+                  "type": "frame",
+                  "id": "VmwZw",
+                  "name": "Latest Card",
+                  "width": "fill_container",
+                  "gap": 56,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "IAaGm",
+                      "name": "Latest Image",
+                      "width": 600,
+                      "height": 420,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/mathlove-group.jpg",
+                        "mode": "cover"
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HszXR",
+                      "name": "Latest Text",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "DzSvq",
+                          "name": "Latest Year Tag",
+                          "fill": "$yellow",
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F5Ks3F",
+                              "name": "Latest Year Label",
+                              "fill": "$ink",
+                              "content": "2026",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "700",
+                              "letterSpacing": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "QzmNp",
+                          "name": "Latest Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "MathLove Camp 2026",
+                          "lineHeight": 1.1,
+                          "fontFamily": "$font-heading",
+                          "fontSize": 44,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xGCHT",
+                          "name": "Latest Meta",
+                          "gap": 24,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "zWEsq",
+                              "name": "Latest Meta calendar",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "o4T8J",
+                                  "name": "Latest Meta Icon calendar",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "calendar",
+                                  "library": "lucide",
+                                  "fill": "$purple"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BaRId",
+                                  "name": "Latest Meta Text calendar",
+                                  "fill": "$ink-soft",
+                                  "content": "August 3–28, 2026",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "DZ0lh",
+                              "name": "Latest Meta map-pin",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "Ym6fj",
+                                  "name": "Latest Meta Icon map-pin",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "map-pin",
+                                  "library": "lucide",
+                                  "fill": "$purple"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "o5eKE",
+                                  "name": "Latest Meta Text map-pin",
+                                  "fill": "$ink-soft",
+                                  "content": "Kwali, Abuja",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "J4O56j",
+                          "name": "Latest Summary",
+                          "fill": "$ink-soft",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Four weeks of making math meaningful, practical and fun for 21 children, many of whom had never been in a classroom. 7 earned full-ride scholarships.",
+                          "lineHeight": 1.7,
+                          "fontFamily": "$font-body",
+                          "fontSize": 17,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kFfOI",
+                          "name": "Latest Link",
+                          "gap": 8,
+                          "padding": [
+                            8,
+                            0,
+                            0,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "sRV7q",
+                              "name": "Latest Link Label",
+                              "fill": "$purple",
+                              "content": "Read the report",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "BQ7lU",
+                              "name": "Latest Link Arrow",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "arrow-right",
+                              "library": "lucide",
+                              "fill": "$purple"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "JLcOX",
+              "type": "ref",
+              "ref": "O3Wgi2",
+              "name": "Footer",
+              "width": "fill_container"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "id": "eIp6q",
+          "x": 1560,
+          "y": -420,
+          "name": "Design Notes",
+          "width": 760,
+          "height": 260,
+          "content": "How it works\n• /reports lists every camp report, newest first. Today that is only MathLove 2026; future reports are added in the admin and appear here automatically.\n• Each report gets its own page, e.g. /reports/mathlove-camp-2026, laid out like Malala Fund’s annual report post: grey header with title and date, photo with tags and a one-line summary, a sidebar (related article + founder) next to the story, a sideways strip of report pages, then a newsletter sign-up.\n• The camp numbers live in the photo caption instead of their own section.\n• No download or full-screen option, as decided."
+        },
+        {
+          "type": "frame",
+          "id": "CwBDK",
+          "x": 0,
+          "y": 0,
+          "name": "Report Page — MathLove 2026",
+          "clip": true,
+          "width": 1440,
+          "fill": "$surface",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "cUs5v",
+              "type": "ref",
+              "ref": "lsTkF",
+              "name": "Nav",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "iGVqT",
+              "name": "Report Hero",
+              "width": "fill_container",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#f1f1f2",
+                    "position": 0
+                  },
+                  {
+                    "color": "#f1f1f2",
+                    "position": 0.6
+                  },
+                  {
+                    "color": "#ffffff",
+                    "position": 0.6
+                  },
+                  {
+                    "color": "#ffffff",
+                    "position": 1
+                  }
+                ]
+              },
+              "layout": "vertical",
+              "padding": [
+                40,
+                152,
+                0,
+                152
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aJQR6",
+                  "name": "Title Block",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    80
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "gfKSX",
+                      "name": "Section Link",
+                      "fill": "$purple",
+                      "content": "CAMP REPORTS",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "text",
+                      "id": "CLVmb",
+                      "name": "Report Title",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": 820,
+                      "content": "MathLove Camp 2026: Impact Report & Community Update",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-heading",
+                      "fontSize": 40,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "N5k3B",
+                  "name": "Hero Spacer",
+                  "width": "fill_container",
+                  "height": 96
+                },
+                {
+                  "type": "frame",
+                  "id": "H3Xj8I",
+                  "name": "Meta Line",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    0,
+                    12,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "O1uNGM",
+                      "name": "Meta Date",
+                      "fill": "$ink",
+                      "content": "AUGUST 3–28, 2026",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "ng7Ui",
+                      "name": "Meta Divider",
+                      "fill": "$ink",
+                      "width": 1,
+                      "height": 10
+                    },
+                    {
+                      "type": "text",
+                      "id": "bij2B",
+                      "name": "Meta Type",
+                      "fill": "$ink",
+                      "content": "CAMP REPORT",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "R6qYz",
+                  "name": "Lead Row",
+                  "width": "fill_container",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BFKTK",
+                      "name": "Lead Image Col",
+                      "width": 620,
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "O2n1ju",
+                          "name": "Lead Image",
+                          "width": "fill_container",
+                          "height": 420,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/mathlove-group.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "LWJcq",
+                          "name": "Lead Caption",
+                          "fill": "$ink-soft",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "MathLove campers with JTL staff in Kwali. 20 of 21 children graduated, 7 earned full-ride scholarships, and 95% showed more interest in math.",
+                          "lineHeight": 1.6,
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Szvxd",
+                      "name": "Lead Side",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        20,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ndwI7",
+                          "name": "Byline Row",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "EyUIv",
+                              "name": "Byline",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bgRWG",
+                                  "name": "Byline Place",
+                                  "fill": "$ink",
+                                  "content": "KWALI, ABUJA",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 1
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "jHLGo",
+                                  "name": "Tags",
+                                  "gap": 6,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "k7UlRR",
+                                      "name": "Tag CAMPS",
+                                      "fill": "#3100611a",
+                                      "cornerRadius": 10,
+                                      "padding": [
+                                        3,
+                                        8
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "M0xMue",
+                                          "name": "Tag Label CAMPS",
+                                          "fill": "$purple",
+                                          "content": "CAMPS",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 9,
+                                          "fontWeight": "600",
+                                          "letterSpacing": 0.8
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "gyGFN",
+                                      "name": "Tag SCHOLARSHIPS",
+                                      "fill": "#3100611a",
+                                      "cornerRadius": 10,
+                                      "padding": [
+                                        3,
+                                        8
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Y2kNXU",
+                                          "name": "Tag Label SCHOLARSHIPS",
+                                          "fill": "$purple",
+                                          "content": "SCHOLARSHIPS",
+                                          "fontFamily": "$font-body",
+                                          "fontSize": 9,
+                                          "fontWeight": "600",
+                                          "letterSpacing": 0.8
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GTEoU",
+                              "name": "Share Icons",
+                              "gap": 10,
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "s4N3q",
+                                  "name": "Share facebook",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "facebook",
+                                  "library": "lucide",
+                                  "fill": "$ink"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "EY0ru",
+                                  "name": "Share linkedin",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "linkedin",
+                                  "library": "lucide",
+                                  "fill": "$ink"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xH8bd",
+                          "name": "Deck Spacer",
+                          "width": "fill_container",
+                          "height": 150
+                        },
+                        {
+                          "type": "text",
+                          "id": "EnGQI",
+                          "name": "Deck",
+                          "fill": "$ink-soft",
+                          "textGrowth": "fixed-width",
+                          "width": 440,
+                          "content": "Our 2026 camp report shares how four weeks of MathLove helped 21 children in Kwali see math, and school, differently.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 24,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Dv8fv",
+              "name": "Body",
+              "width": "fill_container",
+              "gap": 120,
+              "padding": [
+                64,
+                152,
+                88,
+                152
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "JuEiB",
+                  "name": "Sidebar",
+                  "width": 300,
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    40
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CRuPh",
+                      "name": "Related Post",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "yBTLz",
+                          "name": "Related Meta",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mbq2o",
+                              "name": "Related Date",
+                              "fill": "$ink",
+                              "content": "NOVEMBER 20, 2026",
+                              "fontFamily": "$font-body",
+                              "fontSize": 10,
+                              "fontWeight": "700",
+                              "letterSpacing": 1
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "cQB7O",
+                              "name": "Related Divider",
+                              "fill": "$ink",
+                              "width": 1,
+                              "height": 10
+                            },
+                            {
+                              "type": "text",
+                              "id": "sbRpc",
+                              "name": "Related Type",
+                              "fill": "$ink",
+                              "content": "NEWS",
+                              "fontFamily": "$font-body",
+                              "fontSize": 10,
+                              "fontWeight": "700",
+                              "letterSpacing": 1
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "wpwP9",
+                          "name": "Related Title",
+                          "fill": "$purple",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "JTL’s 2nd summer camp: Empowering children through MathLove",
+                          "lineHeight": 1.35,
+                          "fontFamily": "$font-body",
+                          "fontSize": 17,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PEVR3",
+                          "name": "Related Tags",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "N8vYxw",
+                              "name": "Rel Tag CAMPS",
+                              "fill": "#3100611a",
+                              "cornerRadius": 10,
+                              "padding": [
+                                3,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Iwkt5",
+                                  "name": "Rel Tag Label CAMPS",
+                                  "fill": "$purple",
+                                  "content": "CAMPS",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 9,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.8
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nrgbF",
+                              "name": "Rel Tag SCHOLARSHIPS",
+                              "fill": "#3100611a",
+                              "cornerRadius": 10,
+                              "padding": [
+                                3,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "pzhgj",
+                                  "name": "Rel Tag Label SCHOLARSHIPS",
+                                  "fill": "$purple",
+                                  "content": "SCHOLARSHIPS",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 9,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.8
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Q03Ow7",
+                      "name": "Author Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PeZsc",
+                          "name": "Author Label",
+                          "fill": "$ink",
+                          "content": "FROM OUR FOUNDER",
+                          "fontFamily": "$font-body",
+                          "fontSize": 10,
+                          "fontWeight": "700",
+                          "letterSpacing": 1
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "eiHEW",
+                          "name": "Author Photo",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/olohi.jpeg",
+                            "mode": "cover"
+                          },
+                          "width": 88,
+                          "height": 88
+                        },
+                        {
+                          "type": "text",
+                          "id": "C1tBu",
+                          "name": "Author Bio",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": 250,
+                          "content": "Olohi John is the Founder and Director of Justice Through Literacy.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "FMnz5",
+                          "name": "Author Rule",
+                          "fill": "$purple",
+                          "width": 212,
+                          "height": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zQ0fe",
+                  "name": "Article",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ib1qp",
+                      "name": "Article Heading",
+                      "fill": "$purple",
+                      "content": "Making math meaningful",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 30,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "acJfN",
+                      "name": "Article Para 1",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "MathLove is JTL’s second camp. It grew out of something we saw at Peace Camp in 2025: many children believed you were either born good at math or you weren’t, and that belief was holding them back.",
+                      "lineHeight": 1.65,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "oQAtV",
+                      "name": "Article Para 2",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "For four weeks in August, 21 children in Kwali learned numbers with stones, sticks and bottle caps, practised addition and subtraction through everyday stories, and discovered multiplication by sharing things out in equal groups.",
+                      "lineHeight": 1.65,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sLtTU",
+                      "name": "Article Para 3",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "In the final week, the camp became a marketplace. Children bought and sold with paper money and counted their profits, and it quickly became everyone’s favourite activity.",
+                      "lineHeight": 1.65,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "F1zSS",
+                      "name": "Article Para 4",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "We met every parent on the first day to talk about the camp and why school matters. By the end, 20 children had graduated and 7 had earned full-ride scholarships covering six years of elementary school.",
+                      "lineHeight": 1.65,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xAlRq",
+                      "name": "Article Para 5",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Thank you to our staff, volunteers, partners and supporters who made MathLove possible, and to the families who trusted us with their children. The full report below tells the whole story.",
+                      "lineHeight": 1.65,
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IrEnZ",
+              "name": "Report Carousel Band",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "$surface-soft",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                56,
+                0,
+                48,
+                232
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "UZI5i",
+                  "name": "Page Strip",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "PXhzy",
+                      "name": "Report Page 1",
+                      "width": 452,
+                      "height": 585,
+                      "fill": [
+                        "#ffffff",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/report-p1.jpg",
+                          "mode": "cover"
+                        }
+                      ],
+                      "stroke": "#1e172614",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X2cwA",
+                      "name": "Report Page 2",
+                      "width": 452,
+                      "height": 585,
+                      "fill": [
+                        "#ffffff",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/report-p2.jpg",
+                          "mode": "cover"
+                        }
+                      ],
+                      "stroke": "#1e172614",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VkEyP",
+                      "name": "Report Page 3",
+                      "width": 452,
+                      "height": 585,
+                      "fill": [
+                        "#ffffff",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/report-p3.jpg",
+                          "mode": "cover"
+                        }
+                      ],
+                      "stroke": "#1e172614",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Pb4V7",
+                      "name": "Report Page 4",
+                      "width": 452,
+                      "height": 585,
+                      "fill": [
+                        "#ffffff",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/report-p4.jpg",
+                          "mode": "cover"
+                        }
+                      ],
+                      "stroke": "#1e172614",
+                      "strokeWidth": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KjZC8",
+                  "name": "Carousel Controls",
+                  "width": 1056,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LPhY9",
+                      "name": "Page Dots",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "a7KZdV",
+                          "name": "Dot 1",
+                          "fill": "$purple",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "dWlmB",
+                          "name": "Dot 2",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "L5LNL",
+                          "name": "Dot 3",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "tnTJA",
+                          "name": "Dot 4",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "I3V7rZ",
+                          "name": "Dot 5",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "VVyQJ",
+                          "name": "Dot 6",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "Js0fz",
+                          "name": "Dot 7",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "J8J7ex",
+                          "name": "Dot 8",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "L8o7V",
+                          "name": "Dot 9",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "H0VNOy",
+                          "name": "Dot 10",
+                          "fill": "#1e172633",
+                          "width": 12,
+                          "height": 12
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RQXEI",
+                      "name": "Carousel Arrows",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WXAnI",
+                          "name": "Arrow chevron-left",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "stroke": "$purple",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "dZB7V",
+                              "name": "Arrow Icon chevron-left",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "chevron-left",
+                              "library": "lucide",
+                              "fill": "$purple"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zQk9b",
+                          "name": "Arrow chevron-right",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "stroke": "$purple",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "MNm4a",
+                              "name": "Arrow Icon chevron-right",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "chevron-right",
+                              "library": "lucide",
+                              "fill": "$purple"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fJIgC",
+              "name": "Signup Band",
+              "width": "fill_container",
+              "fill": "#e7e0ef",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                88,
+                152
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "HkmEV",
+                  "name": "Signup Text",
+                  "fill": "$purple",
+                  "textGrowth": "fixed-width",
+                  "width": 820,
+                  "content": "Sign up to get our camp reports and the latest updates from Kwali.",
+                  "lineHeight": 1.3,
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 36,
+                  "fontWeight": "300"
+                },
+                {
+                  "type": "frame",
+                  "id": "EoZ1g",
+                  "name": "Signup Button",
+                  "fill": "$purple",
+                  "cornerRadius": 2,
+                  "padding": [
+                    14,
+                    30
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aMQx2",
+                      "name": "Signup Button Label",
+                      "fill": "#ffffff",
+                      "content": "SIGN UP",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 1.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "z9qAY",
+              "type": "ref",
+              "ref": "O3Wgi2",
+              "name": "Footer",
+              "width": "fill_container"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "GUyUe",
+          "x": 3120,
+          "y": 0,
+          "name": "Report Page — Mobile",
+          "clip": true,
+          "width": 390,
+          "fill": "$surface",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HyJMQ",
+              "name": "Mobile Nav",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "#1e172610",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hWI7C",
+                  "name": "Mobile Logo",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "hi6X3",
+                      "name": "Mobile Logo Mark",
+                      "width": 44,
+                      "height": 44,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/jtl-logo.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 22
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hmm5Z",
+                      "name": "Mobile Wordmark",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qKaDx",
+                          "name": "M Word JUSTICE",
+                          "fill": "$purple",
+                          "content": "JUSTICE",
+                          "lineHeight": 1.05,
+                          "fontFamily": "$font-heading",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "oHnNj",
+                          "name": "M Word through",
+                          "fill": "$yellow",
+                          "content": "through",
+                          "lineHeight": 1.05,
+                          "fontFamily": "$font-heading",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "fontStyle": "italic"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TahOX",
+                          "name": "M Word LITERACY",
+                          "fill": "$purple",
+                          "content": "LITERACY",
+                          "lineHeight": 1.05,
+                          "fontFamily": "$font-heading",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "icon",
+                  "id": "KUPee",
+                  "name": "Menu Icon",
+                  "width": 26,
+                  "height": 26,
+                  "icon": "menu",
+                  "library": "lucide",
+                  "fill": "$ink"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "KQUBp",
+              "name": "M Hero",
+              "width": "fill_container",
+              "fill": "$surface-soft",
+              "layout": "vertical",
+              "gap": 10,
+              "padding": [
+                28,
+                20,
+                24,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "IWsfK",
+                  "name": "M Section Link",
+                  "fill": "$purple",
+                  "content": "CAMP REPORTS",
+                  "fontFamily": "$font-body",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "faaPy",
+                  "name": "M Title",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "MathLove Camp 2026: Impact Report & Community Update",
+                  "lineHeight": 1.2,
+                  "fontFamily": "$font-heading",
+                  "fontSize": 28,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Y5tty",
+                  "name": "M Meta Line",
+                  "gap": 8,
+                  "padding": [
+                    14,
+                    0,
+                    0,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "H2IZy",
+                      "name": "M Meta Date",
+                      "fill": "$ink",
+                      "content": "AUGUST 3–28, 2026",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "qje3F",
+                      "name": "M Meta Divider",
+                      "fill": "$ink",
+                      "width": 1,
+                      "height": 10
+                    },
+                    {
+                      "type": "text",
+                      "id": "x7tre",
+                      "name": "M Meta Type",
+                      "fill": "$ink",
+                      "content": "CAMP REPORT",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SNzpP",
+              "name": "M Lead",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oqE4K",
+                  "name": "M Lead Image",
+                  "width": "fill_container",
+                  "height": 240,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/mathlove-group.jpg",
+                    "mode": "cover"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "ZOp9m",
+                  "name": "M Caption Wrap",
+                  "width": "fill_container",
+                  "padding": [
+                    0,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RjBGT",
+                      "name": "M Caption Text",
+                      "fill": "$ink-soft",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "MathLove campers with JTL staff in Kwali. 20 of 21 children graduated, 7 earned full-ride scholarships, and 95% showed more interest in math.",
+                      "lineHeight": 1.6,
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UEUEY",
+              "name": "M Byline",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                24,
+                20,
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "F7viE",
+                  "name": "M Tags Row",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "rvTjh",
+                      "name": "M Tags",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "PuikN",
+                          "name": "M Tag CAMPS",
+                          "fill": "#3100611a",
+                          "cornerRadius": 10,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "R6dBbp",
+                              "name": "M Tag Label CAMPS",
+                              "fill": "$purple",
+                              "content": "CAMPS",
+                              "fontFamily": "$font-body",
+                              "fontSize": 9,
+                              "fontWeight": "600",
+                              "letterSpacing": 0.8
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xsUNe",
+                          "name": "M Tag SCHOLARSHIPS",
+                          "fill": "#3100611a",
+                          "cornerRadius": 10,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "r5ir6H",
+                              "name": "M Tag Label SCHOLARSHIPS",
+                              "fill": "$purple",
+                              "content": "SCHOLARSHIPS",
+                              "fontFamily": "$font-body",
+                              "fontSize": 9,
+                              "fontWeight": "600",
+                              "letterSpacing": 0.8
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jBrIy",
+                      "name": "M Share",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "TFtoy",
+                          "name": "M Share facebook",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "facebook",
+                          "library": "lucide",
+                          "fill": "$ink"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "RzF8c",
+                          "name": "M Share linkedin",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "linkedin",
+                          "library": "lucide",
+                          "fill": "$ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "DaXkM",
+                  "name": "M Deck",
+                  "fill": "$ink-soft",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Our 2026 camp report shares how four weeks of MathLove helped 21 children in Kwali see math, and school, differently.",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-body",
+                  "fontSize": 20,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cO6KM",
+              "name": "M Article",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                28,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "T6bzK",
+                  "name": "M Article Heading",
+                  "fill": "$purple",
+                  "content": "Making math meaningful",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 24,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "UZ2ne",
+                  "name": "M Para 1",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "MathLove is JTL’s second camp. It grew out of something we saw at Peace Camp in 2025: many children believed you were either born good at math or you weren’t.",
+                  "lineHeight": 1.65,
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "ulRh0",
+                  "name": "M Para 2",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "For four weeks in August, 21 children in Kwali learned numbers with stones, sticks and bottle caps, and finished with a camp marketplace where they bought, sold and counted their profits.",
+                  "lineHeight": 1.65,
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "zPDzo",
+              "name": "M Carousel Band",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "$surface-soft",
+              "layout": "vertical",
+              "gap": 18,
+              "padding": [
+                32,
+                0,
+                28,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "g9sKnK",
+                  "name": "M Page Strip",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mrQMN",
+                      "name": "M Report Page 1",
+                      "width": 300,
+                      "height": 388,
+                      "fill": [
+                        "#ffffff",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/report-p1.jpg",
+                          "mode": "cover"
+                        }
+                      ],
+                      "stroke": "#1e172614",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DTi9l",
+                      "name": "M Report Page 2",
+                      "width": 300,
+                      "height": 388,
+                      "fill": [
+                        "#ffffff",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/report-p2.jpg",
+                          "mode": "cover"
+                        }
+                      ],
+                      "stroke": "#1e172614",
+                      "strokeWidth": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "R22XDN",
+                  "name": "M Dots",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "oPBwQ",
+                      "name": "M Dot 1",
+                      "fill": "$purple",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "hELaF",
+                      "name": "M Dot 2",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "eeVYe",
+                      "name": "M Dot 3",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "gdVBe",
+                      "name": "M Dot 4",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "J5baH",
+                      "name": "M Dot 5",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "hRI83",
+                      "name": "M Dot 6",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "b7MOZp",
+                      "name": "M Dot 7",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "Ws2FY",
+                      "name": "M Dot 8",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "C3J2m",
+                      "name": "M Dot 9",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "e13ua",
+                      "name": "M Dot 10",
+                      "fill": "#1e172633",
+                      "width": 9,
+                      "height": 9
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Pmrur",
+              "name": "M Sidebar",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "c3xFCQ",
+                  "name": "M Related",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Yv6In",
+                      "name": "M Related Meta",
+                      "fill": "$ink",
+                      "content": "NOVEMBER 20, 2026  |  NEWS",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "R3KTRS",
+                      "name": "M Related Title",
+                      "fill": "$purple",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "JTL’s 2nd summer camp: Empowering children through MathLove",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rCC2h",
+                  "name": "M Author",
+                  "width": "fill_container",
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "J0QgAs",
+                      "name": "M Author Photo",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "../../.pencil/documents/e3e8e4e3-b576-41d5-988e-4169dd49834c/images/olohi.jpeg",
+                        "mode": "cover"
+                      },
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ss4nl",
+                      "name": "M Author Bio",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Olohi John is the Founder and Director of Justice Through Literacy.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ujVuN",
+              "name": "M Signup",
+              "width": "fill_container",
+              "fill": "#e7e0ef",
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                48,
+                20
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "l6TVM",
+                  "name": "M Signup Text",
+                  "fill": "$purple",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Sign up to get our camp reports and the latest updates from Kwali.",
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 22,
+                  "fontWeight": "300"
+                },
+                {
+                  "type": "frame",
+                  "id": "Rlg23",
+                  "name": "M Signup Button",
+                  "fill": "$purple",
+                  "padding": [
+                    13,
+                    26
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "mFTQT",
+                      "name": "M Signup Label",
+                      "fill": "#ffffff",
+                      "content": "SIGN UP",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 1.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "m3uGh7",
+              "name": "M Footer",
+              "width": "fill_container",
+              "fill": "$purple",
+              "stroke": "$yellow",
+              "strokeWidth": {
+                "top": 4
+              },
+              "layout": "vertical",
+              "gap": 10,
+              "padding": [
+                36,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "driiL",
+                  "name": "M Footer Mark",
+                  "fill": "#ffffff",
+                  "content": "Justice through Literacy",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "o8TLBz",
+                  "name": "M Footer Text",
+                  "fill": "#ffffffb3",
+                  "content": "Abuja, Nigeria  |  educatenigeriankids@gmail.com",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "purple": {
+      "type": "color",
+      "value": "#310061"
+    },
+    "yellow": {
+      "type": "color",
+      "value": "#d7ad0d"
+    },
+    "dust": {
+      "type": "color",
+      "value": "#9c9c9c"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#ffffff"
+    },
+    "surface-soft": {
+      "type": "color",
+      "value": "#f1f1f2"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#1e1726"
+    },
+    "ink-soft": {
+      "type": "color",
+      "value": "#5c5566"
+    },
+    "font-heading": {
+      "type": "string",
+      "value": "Yeseva One"
+    },
+    "font-body": {
+      "type": "string",
+      "value": "Lexend"
+    }
+  },
+  "fileToken": "92f89f3a-232a-4f6f-b891-94bec159a17d"
+}

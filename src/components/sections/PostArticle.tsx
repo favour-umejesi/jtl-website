@@ -10,7 +10,7 @@ import { highlightCss } from "@/lib/highlights";
 
 // Highlighter colours from the admin editor (see src/lib/highlights.ts):
 // Payload's converter doesn't know about them, so wrap its text output.
-const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
+export const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
   text: (args) => {
     const base = defaultConverters.text;

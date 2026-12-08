@@ -53,6 +53,7 @@ export const mainNav: NavLink[] = [
     label: "News",
     href: "/news",
     blurb: "The latest from the field: stories, camp updates, and events.",
+    children: [{ label: "Camp Reports", href: "/reports" }],
     featured: {
       title: "From the Peace Camp to the classroom",
       href: "/news",
@@ -87,6 +88,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
       { label: "Our Work", href: "/our-work" },
       { label: "Impact", href: "/impact" },
       { label: "News", href: "/news" },
+      { label: "Camp Reports", href: "/reports" },
     ],
   },
   {

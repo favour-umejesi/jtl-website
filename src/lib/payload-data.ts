@@ -17,7 +17,10 @@ import {
   home,
   joinUs,
   SPONSORSHIP_COST_PER_YEAR,
+  reports as staticReports,
   type DonateChild,
+  type Report,
+  type ReportPerson,
   type Post,
 } from "./content";
 import { org } from "./site";
@@ -363,4 +366,111 @@ export async function getPostSlugs(): Promise<string[]> {
     // fall through
   }
   return staticPosts.map((p) => p.slug);
+}
+
+/** "December 8, 2026": report dates are calendar days, so read them in UTC. */
+function fmtLongDate(value: unknown): string {
+  if (!value) return "";
+  const d = new Date(value as string);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function mediaSize(value: unknown): { width: number; height: number } | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { width, height } = value as { width?: number; height?: number };
+  return width && height ? { width, height } : undefined;
+}
+
+function reportPerson(value: unknown): ReportPerson | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const m = value as Record<string, unknown>;
+  if (!m.name) return undefined;
+  return {
+    name: String(m.name),
+    role: String(m.role ?? ""),
+    photo: mediaUrl(m.photo) || undefined,
+  };
+}
+
+function mapReport(d: Record<string, unknown>): Report {
+  const post =
+    d.relatedPost && typeof d.relatedPost === "object"
+      ? (d.relatedPost as Record<string, unknown>)
+      : null;
+  const hasBody = !!d.body && typeof d.body === "object" && "root" in d.body;
+  return {
+    slug: String(d.slug ?? ""),
+    title: String(d.title ?? ""),
+    year: Number(d.year) || 0,
+    publishedDate: fmtLongDate(d.publishedDate ?? d.createdAt),
+    dates: String(d.dates ?? ""),
+    location: String(d.location ?? ""),
+    summary: String(d.summary ?? ""),
+    image: mediaUrl(d.image) || undefined,
+    imageSize: mediaSize(d.image),
+    imageCaption: String(d.imageCaption ?? ""),
+    writer: reportPerson(d.writer),
+    tags: Array.isArray(d.tags) ? d.tags.map(String).filter(Boolean) : [],
+    deck: String(d.deck ?? ""),
+    bodyHeading: String(d.bodyHeading ?? ""),
+    body: hasBody ? d.body : null,
+    paragraphs: [],
+    related:
+      post && post.slug && (!post._status || post._status === "published") && !post.deletedAt
+        ? {
+            title: String(post.title ?? ""),
+            href: `/news/${post.slug}`,
+            date: fmtLongDate(post.date),
+          }
+        : undefined,
+    cover: mediaUrl(d.cover) || undefined,
+    file: String(d.url ?? ""),
+  };
+}
+
+/** All camp reports, newest year first. */
+export async function getReports(): Promise<Report[]> {
+  try {
+    const payload = await getPayload({ config });
+    const { docs } = await payload.find({
+      collection: "reports",
+      sort: "-year",
+      limit: 100,
+      depth: 2,
+    });
+    const mapped = docs
+      .map((d) => mapReport(d as Record<string, unknown>))
+      .filter((r) => r.slug && r.title && r.file);
+    if (mapped.length) return mapped;
+  } catch {
+    // fall through to static content
+  }
+  return staticReports;
+}
+
+/** One report for its page, or null if there is no such report. */
+export async function getReportBySlug(slug: string): Promise<Report | null> {
+  try {
+    const payload = await getPayload({ config });
+    const { docs } = await payload.find({
+      collection: "reports",
+      where: { slug: { equals: slug } },
+      limit: 1,
+      // depth 2: the writer arrives with their photos populated
+      depth: 2,
+    });
+    if (docs.length) {
+      const r = mapReport(docs[0] as Record<string, unknown>);
+      if (r.file) return r;
+    }
+  } catch {
+    // fall through to static content
+  }
+  return staticReports.find((r) => r.slug === slug) ?? null;
 }
