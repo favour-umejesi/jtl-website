@@ -5,6 +5,18 @@ import {
   trashForAllDeleteForAdmins,
 } from "@/lib/trash";
 
+/** Blank, or a full https:// web address. */
+const httpsLink = (value: unknown) => {
+  if (typeof value !== "string" || !value.trim()) return true;
+  try {
+    return new URL(value.trim()).protocol === "https:"
+      ? true
+      : "Paste the full link, starting with https://";
+  } catch {
+    return "Paste the full link, starting with https://";
+  }
+};
+
 /** "MathLove Camp 2026" -> "mathlove-camp-2026" */
 const slugify = (text: string) =>
   text
@@ -128,6 +140,25 @@ export const Reports: CollectionConfig = {
       type: "text",
       hasMany: true,
       admin: { description: "Short topic labels, e.g. Camps, Scholarships." },
+    },
+    {
+      type: "row",
+      fields: [
+        {
+          name: "instagramUrl",
+          label: "Instagram post link",
+          type: "text",
+          validate: httpsLink,
+          admin: { description: "Optional. Shows an Instagram icon beside the main image." },
+        },
+        {
+          name: "linkedinUrl",
+          label: "LinkedIn post link",
+          type: "text",
+          validate: httpsLink,
+          admin: { description: "Optional. Shows a LinkedIn icon beside the main image." },
+        },
+      ],
     },
     {
       name: "deck",

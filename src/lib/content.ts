@@ -125,7 +125,7 @@ export const about = {
     image: "/images/about-banner.jpg",
   },
   story: {
-    eyebrow: "Our Story · Est. 2021",
+    eyebrow: "Our Story | Est. 2021",
     heading: "It began with children who wanted to keep learning",
     image: "/images/about-story.jpg",
     paragraphs: [
@@ -460,7 +460,7 @@ export const posts: Post[] = [
     slug: "from-the-peace-camp-to-the-classroom",
     title: "From the Peace Camp to the classroom",
     author: "Favour Umejesi",
-    date: "Nov 13, 2025",
+    date: "November 13, 2025",
     readTime: "3 min read",
     excerpt:
       "Peace Camp graduates Samuel and Precious begin their academic year after overcoming financial hardship and displacement.",
@@ -471,7 +471,7 @@ export const posts: Post[] = [
     slug: "peace-camp-jtl-2025",
     title: "Peace Camp JTL 2025",
     author: "Olohi John",
-    date: "Aug 1, 2025",
+    date: "August 1, 2025",
     readTime: "3 min read",
     excerpt:
       "A six-week summer camp served 20 children in Kwali, Abuja, combining academic enrichment, confidence-building, and mentorship.",
@@ -482,7 +482,7 @@ export const posts: Post[] = [
     slug: "emmanuel-and-godiya",
     title: "Emmanuel and Godiya: a journey from uncertainty to opportunity",
     author: "Olohi John",
-    date: "Mar 30, 2025",
+    date: "March 30, 2025",
     readTime: "2 min read",
     excerpt:
       "Two brothers raised by their grandmother received home tutoring, then sponsorship and mentorship for elementary school.",
@@ -500,10 +500,12 @@ export const news = {
 };
 
 export const newsEvent = {
-  tag: "Completed · Aug 3–28, 2026",
+  tag: ["Completed", "August 3–28, 2026"],
   title: "MathLove Camp 2026",
   body: "A four-week summer camp that made mathematics engaging for children with restricted or no access to formal schooling, building foundational skills that last.",
-  image: "/images/building-blocks.jpg",
+  /** MathLove campers (the old photo here was from Peace Camp). Shown whole. */
+  image: "/reports/mathlove-camp-2026-group.jpg",
+  imageSize: { width: 2390, height: 1062 },
   report: { label: "Read the camp report", href: "/reports/mathlove-camp-2026" },
 };
 
@@ -540,6 +542,9 @@ export type Report = {
   body: unknown;
   paragraphs: string[];
   related?: { title: string; href: string; date: string };
+  /** The report's posts on social media, linked from icons beside the photo. */
+  instagramUrl?: string;
+  linkedinUrl?: string;
   cover?: string;
   file: string;
 };
@@ -576,6 +581,8 @@ export const reports: Report[] = [
       href: "/news/jtl-s-2nd-summer-camp-empowering-children-through-mathlove",
       date: "November 21, 2026",
     },
+    instagramUrl: "https://www.instagram.com/reel/Dc-F8U6MXDG/",
+    linkedinUrl: "https://www.linkedin.com/posts/justice-through-literacy_mathlove-camp-recap-activity-7502562192110592000-5yZ1",
     cover: "/reports/mathlove-camp-2026-cover.jpg",
     file: "/reports/mathlove-camp-2026-report.pdf",
   },

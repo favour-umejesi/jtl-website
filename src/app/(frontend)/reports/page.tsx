@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/motion";
+import { MetaLine } from "@/components/ui/MetaLine";
 import { IconArrowRight } from "@/components/ui/icons";
 import { reportsPage, type Report } from "@/lib/content";
 import { getReports } from "@/lib/payload-data";
@@ -88,15 +89,7 @@ function ReportCard({ report, large = false }: { report: Report; large?: boolean
           </Link>
         </h3>
         {(report.dates || report.location) && (
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft">
-            {report.dates}
-            {report.dates && report.location && (
-              <span className="px-2 text-dust" aria-hidden>
-                |
-              </span>
-            )}
-            {report.location}
-          </p>
+          <MetaLine parts={[report.dates, report.location]} />
         )}
         {report.summary && (
           <p className="max-w-xl text-base leading-relaxed text-ink-soft">{report.summary}</p>

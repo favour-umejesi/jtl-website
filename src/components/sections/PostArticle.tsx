@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RichText, type JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
-import { Section, Eyebrow } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
+import { MetaLine } from "@/components/ui/MetaLine";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { IconChevronLeft } from "@/components/ui/icons";
 import { LikeButton } from "@/components/sections/LikeButton";
@@ -41,7 +42,6 @@ export function PostArticle({
   backHref: string;
   backLabel: string;
 }) {
-  const meta = [post.date, post.readTime].filter(Boolean).join("  ·  ");
   const hasBody =
     !!post.content && typeof post.content === "object" && "root" in post.content;
 
@@ -59,7 +59,7 @@ export function PostArticle({
           <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] md:text-5xl">
             {post.title}
           </h1>
-          {(post.author || meta) && (
+          {(post.author || post.date || post.readTime) && (
             <div className="flex items-center gap-3">
               {post.authorPhoto && (
                 <ImagePlaceholder
@@ -73,7 +73,7 @@ export function PostArticle({
                 {post.author && (
                   <p className="font-semibold text-yellow">{post.author}</p>
                 )}
-                {meta && <Eyebrow className="text-dust">{meta}</Eyebrow>}
+                <MetaLine parts={[post.date, post.readTime]} className="mt-1 text-dust" />
               </div>
             </div>
           )}

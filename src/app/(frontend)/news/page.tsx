@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { MetaLine } from "@/components/ui/MetaLine";
 import { news, newsEvent } from "@/lib/content";
 import { getPosts } from "@/lib/payload-data";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
@@ -19,11 +21,17 @@ export default async function NewsPage() {
       {/* Featured event */}
       <Section tone="soft">
         <div className="grid items-center gap-10 lg:grid-cols-[480px_1fr] lg:gap-14">
-          <ImagePlaceholder src={newsEvent.image} className="aspect-[3/2] w-full" label={newsEvent.title} />
+          {/* The whole photo at its own shape, so no one is cropped out. */}
+          <Image
+            src={newsEvent.image}
+            alt={newsEvent.title}
+            width={newsEvent.imageSize.width}
+            height={newsEvent.imageSize.height}
+            sizes="(max-width: 1024px) 100vw, 480px"
+            className="h-auto w-full"
+          />
           <div className="space-y-3.5">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-purple">
-              {newsEvent.tag}
-            </p>
+            <MetaLine parts={newsEvent.tag} className="text-purple" />
             <h2 className="font-heading text-3xl font-semibold leading-tight">
               {newsEvent.title}
             </h2>
@@ -61,9 +69,7 @@ export default async function NewsPage() {
                   label={post.title}
                 />
                 <div className="space-y-3 p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.05em] text-purple">
-                    {post.date}
-                  </p>
+                  <MetaLine parts={[post.date]} className="text-purple" />
                   <h3 className="line-clamp-2 font-heading text-xl font-semibold leading-tight group-hover:text-purple">
                     {post.title}
                   </h3>

@@ -50,14 +50,19 @@ function mediaUrl(value: unknown): string {
   return "";
 }
 
+/**
+ * "November 21, 2026". Read in UTC so every page, and the local dev server
+ * and Vercel (which runs in UTC), show the same day for the same date.
+ */
 function fmtDate(value: unknown): string {
   if (!value) return "";
   const d = new Date(value as string);
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString("en-US", {
-    month: "short",
+    month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -368,23 +373,22 @@ export async function getPostSlugs(): Promise<string[]> {
   return staticPosts.map((p) => p.slug);
 }
 
-/** "December 8, 2026": report dates are calendar days, so read them in UTC. */
-function fmtLongDate(value: unknown): string {
-  if (!value) return "";
-  const d = new Date(value as string);
-  if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 function mediaSize(value: unknown): { width: number; height: number } | undefined {
   if (!value || typeof value !== "object") return undefined;
   const { width, height } = value as { width?: number; height?: number };
   return width && height ? { width, height } : undefined;
+}
+
+/** An editor-entered web link, only if it is a real https:// address. */
+function safeUrl(value: unknown): string | undefined {
+  if (typeof value !== "string" || !value.trim()) return undefined;
+  try {
+    const u = new URL(value.trim());
+    return u.protocol === "https:" ? u.toString() : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function reportPerson(value: unknown): ReportPerson | undefined {
@@ -408,7 +412,7 @@ function mapReport(d: Record<string, unknown>): Report {
     slug: String(d.slug ?? ""),
     title: String(d.title ?? ""),
     year: Number(d.year) || 0,
-    publishedDate: fmtLongDate(d.publishedDate ?? d.createdAt),
+    publishedDate: fmtDate(d.publishedDate ?? d.createdAt),
     dates: String(d.dates ?? ""),
     location: String(d.location ?? ""),
     summary: String(d.summary ?? ""),
@@ -426,9 +430,11 @@ function mapReport(d: Record<string, unknown>): Report {
         ? {
             title: String(post.title ?? ""),
             href: `/news/${post.slug}`,
-            date: fmtLongDate(post.date),
+            date: fmtDate(post.date),
           }
         : undefined,
+    instagramUrl: safeUrl(d.instagramUrl),
+    linkedinUrl: safeUrl(d.linkedinUrl),
     cover: mediaUrl(d.cover) || undefined,
     file: String(d.url ?? ""),
   };

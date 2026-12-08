@@ -4,15 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { Container } from "@/components/ui/Container";
+import { MetaLine } from "@/components/ui/MetaLine";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { IconFacebook, IconLinkedin } from "@/components/ui/icons";
+import { IconChevronLeft, IconInstagram, IconLinkedin } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/motion";
 import { converters } from "@/components/sections/PostArticle";
 import { NewsletterForm } from "@/components/sections/NewsletterForm";
 import { ReportPages } from "@/components/sections/ReportPages";
 import type { Report, ReportPerson } from "@/lib/content";
 import { getReportBySlug } from "@/lib/payload-data";
-import { SITE_URL } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +42,6 @@ export default async function ReportPage({ params }: Args) {
   const report = await getReportBySlug(slug);
   if (!report) notFound();
 
-  const pageUrl = `${SITE_URL}/reports/${report.slug}`;
-
   return (
     <>
       {/* Hero: grey behind the title that runs a fixed 80px into the photo.
@@ -54,18 +52,15 @@ export default async function ReportPage({ params }: Args) {
           <Reveal className="space-y-5">
             <Link
               href="/reports"
-              className={`${label} inline-block text-ink underline decoration-1 underline-offset-4 hover:text-purple`}
+              className={`${label} group inline-flex items-center gap-1.5 text-ink hover:text-purple`}
             >
-              Camp Reports
+              <IconChevronLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+              <span className="underline decoration-1 underline-offset-4">Camp Reports</span>
             </Link>
             <h1 className="max-w-4xl text-[32px] leading-[1.15] text-purple md:text-[40px]">
               {report.title}
             </h1>
-            <p className={`${label} text-ink-soft`}>
-              {report.publishedDate && <span>{report.publishedDate}</span>}
-              {report.publishedDate && <span className="px-2 text-dust" aria-hidden>|</span>}
-              <span>Camp Report</span>
-            </p>
+            <MetaLine parts={[report.publishedDate, "Camp Report"]} />
           </Reveal>
         </Container>
       </section>
@@ -96,7 +91,7 @@ export default async function ReportPage({ params }: Args) {
             <div className="mt-5 flex flex-col gap-6 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-between">
               <div className="flex min-h-9 flex-wrap items-center justify-between gap-4">
                 <Tags tags={report.tags} />
-                <Share url={pageUrl} />
+                <Social instagram={report.instagramUrl} linkedin={report.linkedinUrl} />
               </div>
               {report.deck && (
                 <p className="text-xl font-medium leading-normal text-ink md:text-2xl md:leading-[1.45]">
@@ -207,11 +202,7 @@ function Author({ person }: { person: ReportPerson }) {
 function Related({ related }: { related: NonNullable<Report["related"]> }) {
   return (
     <div className="space-y-3">
-      <p className={`${label} text-ink-soft`}>
-        {related.date && <span>{related.date}</span>}
-        {related.date && <span className="px-2 text-dust" aria-hidden>|</span>}
-        <span>News</span>
-      </p>
+      <MetaLine parts={[related.date, "News"]} />
       <Link
         href={related.href}
         className="block text-[17px] leading-snug text-ink underline-offset-4 hover:text-purple hover:underline"
@@ -238,29 +229,34 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
-function Share({ url }: { url: string }) {
-  const u = encodeURIComponent(url);
+/** Links to the report's own posts on Instagram and LinkedIn, when set. */
+function Social({ instagram, linkedin }: { instagram?: string; linkedin?: string }) {
+  if (!instagram && !linkedin) return null;
   const link = "grid size-9 place-items-center text-purple transition-colors hover:text-yellow";
   return (
     <div className="flex items-center gap-1">
-      <a
-        href={`https://www.facebook.com/sharer/sharer.php?u=${u}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on Facebook"
-        className={link}
-      >
-        <IconFacebook className="size-5" />
-      </a>
-      <a
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on LinkedIn"
-        className={link}
-      >
-        <IconLinkedin className="size-5" />
-      </a>
+      {instagram && (
+        <a
+          href={instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="See the camp on Instagram"
+          className={link}
+        >
+          <IconInstagram className="size-5" />
+        </a>
+      )}
+      {linkedin && (
+        <a
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="See the camp on LinkedIn"
+          className={link}
+        >
+          <IconLinkedin className="size-5" />
+        </a>
+      )}
     </div>
   );
 }
