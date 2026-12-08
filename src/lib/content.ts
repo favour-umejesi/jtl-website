@@ -563,7 +563,7 @@ export const reports: Report[] = [
     image: "/reports/mathlove-camp-2026-group.jpg",
     imageSize: { width: 2390, height: 1062 },
     imageCaption:
-      "MathLove campers and staff in Kwali. 20 of 21 graduated, 7 won full scholarships, and 95% now enjoy math more.",
+      "MathLove campers and staff in Kwali. 20 of 21 graduated, 7 were awarded full scholarships, and 95% now enjoy math more.",
     writer: { name: "Darasimi Ikuyetijo", role: "Article Writer", photo: "/media/darasimi.jpg" },
     tags: ["Camps", "Scholarships"],
     deck: "Our 2026 camp report shares how four weeks of MathLove helped 21 children in Kwali see math, and school, differently.",
@@ -573,7 +573,7 @@ export const reports: Report[] = [
       "MathLove is JTL’s second camp. It grew out of something we saw at Peace Camp in 2025: many children believed you were either born good at math or you weren’t, and that belief was holding them back.",
       "For four weeks in August, 21 children in Kwali learned numbers with stones, sticks and bottle caps, practised addition and subtraction through everyday stories, and discovered multiplication by sharing things out in equal groups.",
       "In the final week, the camp became a marketplace. Children bought and sold with paper money and counted their profits, and it quickly became everyone’s favourite activity.",
-      "We met every parent on the first day to talk about the camp and why school matters. By the end, 20 children had graduated and 7 had earned full-ride scholarships covering six years of elementary school.",
+      "We met every parent on the first day to talk about the camp and why school matters. By the end, 20 children graduated and 7 earned full-ride scholarships covering six years of elementary school.",
       "Thank you to our staff, volunteers, partners and supporters who made MathLove possible, and to the families who trusted us with their children. The full report below tells the whole story.",
     ],
     related: {

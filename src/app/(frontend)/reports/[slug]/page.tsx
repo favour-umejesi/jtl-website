@@ -6,7 +6,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { Container } from "@/components/ui/Container";
 import { MetaLine } from "@/components/ui/MetaLine";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { IconChevronLeft, IconInstagram, IconLinkedin } from "@/components/ui/icons";
+import { IconChevronDown, IconChevronLeft, IconInstagram, IconLinkedin } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/motion";
 import { converters } from "@/components/sections/PostArticle";
 import { NewsletterForm } from "@/components/sections/NewsletterForm";
@@ -61,6 +61,14 @@ export default async function ReportPage({ params }: Args) {
               {report.title}
             </h1>
             <MetaLine parts={[report.publishedDate, "Camp Report"]} />
+            {/* Jumps straight to the report's pages further down. */}
+            <a
+              href="#camp-report"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-purple hover:text-ink"
+            >
+              <span className="underline decoration-1 underline-offset-4">Scroll down to camp report</span>
+              <IconChevronDown className="size-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
           </Reveal>
         </Container>
       </section>
@@ -132,7 +140,11 @@ export default async function ReportPage({ params }: Args) {
         </Container>
       </section>
 
-      <section className="bg-surface-soft py-14 md:py-20" aria-label="The report">
+      <section
+        id="camp-report"
+        className="scroll-mt-24 bg-surface-soft py-14 md:scroll-mt-28 md:py-20"
+        aria-label="The report"
+      >
         <ReportPages file={report.file} title={report.title} cover={report.cover} />
       </section>
 
