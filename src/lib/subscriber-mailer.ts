@@ -4,7 +4,8 @@ import { unsubscribeUrl } from "./unsubscribe";
 /**
  * Bulk sending to the mailing list, shared by Newsletters (Blogs.ts) and
  * Custom Emails (Emails.ts). Both collections carry the same audience fields
- * — `sendTo` ("all" | "selected") and `selectedSubscribers` — so picking the
+ * — `sendTo` ("all" | "groups" | "selected"), `sendToGroups` and
+ * `selectedSubscribers` (see subscriber-groups.ts) — so picking the
  * recipients and looping over them lives here once.
  */
 
@@ -16,12 +17,13 @@ export type Recipient = { id: number | string; email: string; name?: string };
 /** The audience fields a sendable document carries. */
 export type AudienceDoc = {
   sendTo?: unknown;
+  sendToGroups?: unknown;
   selectedSubscribers?:
     | ({ id?: number | string } | number | string)[]
     | null;
 };
 
-/** Everyone on the list, or only the hand-picked subscribers. */
+/** Everyone on the list, everyone in the chosen groups, or only the hand-picked subscribers. */
 export async function resolveRecipients(
   doc: AudienceDoc,
   payload: Payload,
@@ -33,6 +35,12 @@ export async function resolveRecipients(
       .filter((id): id is number | string => id != null);
     if (!ids.length) return [];
     where = { id: { in: ids } };
+  } else if (doc.sendTo === "groups") {
+    const groups = Array.isArray(doc.sendToGroups)
+      ? doc.sendToGroups.filter((g): g is string => typeof g === "string")
+      : [];
+    if (!groups.length) return [];
+    where = { groups: { in: groups } };
   }
   const { docs } = await payload.find({
     collection: "subscribers",
@@ -40,13 +48,44 @@ export async function resolveRecipients(
     pagination: false,
     depth: 0,
   });
+  // One email per address, even if a query join returns a subscriber twice
+  // (e.g. one who is in two of the chosen groups).
+  const seen = new Set<string>();
   return docs
     .map((s) => ({
       id: s.id,
       email: String(s.email ?? "").trim(),
       name: typeof s.name === "string" ? s.name : undefined,
     }))
-    .filter((s) => s.email);
+    .filter((s) => {
+      const key = s.email.toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+const EMAIL_RE = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+
+/** "a@x.org, b@y.com" (commas, semicolons or new lines) -> lower-cased, de-duplicated list. */
+export function parseEmailList(value: unknown): string[] {
+  if (typeof value !== "string") return [];
+  return [
+    ...new Set(
+      value
+        .split(/[\s,;]+/)
+        .map((e) => e.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  ];
+}
+
+/** Field validator for a CC / BCC box. */
+export function validateEmailList(value: unknown): true | string {
+  const bad = parseEmailList(value).filter((e) => !EMAIL_RE.test(e));
+  return bad.length
+    ? `Not a valid email address: ${bad.join(", ")}. Separate addresses with commas.`
+    : true;
 }
 
 /**
@@ -61,8 +100,13 @@ export async function sendToSubscribers({
   subject,
   render,
   logLabel,
+  cc = [],
+  bcc = [],
 }: {
   payload: Payload;
+  /** Copied on every email (CC / BCC). The recipient themself is never copied. */
+  cc?: string[];
+  bcc?: string[];
   recipients: Recipient[];
   subject: string;
   render: (recipient: Recipient, unsubscribeUrl: string) => string;
@@ -74,15 +118,25 @@ export async function sendToSubscribers({
     await Promise.all(
       recipients.slice(i, i + SEND_CONCURRENCY).map(async (sub) => {
         const unsub = unsubscribeUrl(sub.id, sub.email);
+        const copies = copiesFor(sub.email, cc, bcc);
         try {
           await payload.sendEmail({
             to: sub.email,
             subject,
             html: render(sub, unsub),
-            headers: {
-              "List-Unsubscribe": `<${unsub}>`,
-              "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-            },
+            ...copies,
+            // The one-click unsubscribe headers act for the recipient. Leave
+            // them off an email that is copied to others, so a CC'd person's
+            // mail app can't offer to unsubscribe the recipient. The footer
+            // link still lets the recipient unsubscribe.
+            ...(copies.cc || copies.bcc
+              ? {}
+              : {
+                  headers: {
+                    "List-Unsubscribe": `<${unsub}>`,
+                    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+                  },
+                }),
           });
         } catch (err) {
           failed.push(sub.email);
@@ -92,4 +146,14 @@ export async function sendToSubscribers({
     );
   }
   return failed;
+}
+
+function copiesFor(to: string, cc: string[], bcc: string[]) {
+  const self = to.toLowerCase();
+  const ccs = cc.filter((e) => e !== self);
+  const bccs = bcc.filter((e) => e !== self && !ccs.includes(e));
+  return {
+    ...(ccs.length ? { cc: ccs } : {}),
+    ...(bccs.length ? { bcc: bccs } : {}),
+  };
 }

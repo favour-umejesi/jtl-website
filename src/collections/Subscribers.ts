@@ -4,6 +4,7 @@ import {
   SUBSCRIBE_EMAIL_DEFAULTS,
 } from "@/lib/newsletter-email";
 import { MAILING_LIST_GROUP } from "@/lib/admin-groups";
+import { subscriberGroupsField } from "@/lib/subscriber-groups";
 import { rowActionsField, trashForAllDeleteForAdmins } from "@/lib/trash";
 import { unsubscribeUrl } from "@/lib/unsubscribe";
 
@@ -24,7 +25,7 @@ export const Subscribers: CollectionConfig = {
   admin: {
     group: MAILING_LIST_GROUP,
     useAsTitle: "email",
-    defaultColumns: ["email", "name", "source", "rowActions"],
+    defaultColumns: ["email", "name", "groups", "source", "rowActions"],
     description:
       "Everyone who receives Newsletters and Custom Emails. Website signups are added automatically. Delete a subscriber to unsubscribe them.",
   },
@@ -82,6 +83,7 @@ export const Subscribers: CollectionConfig = {
         { label: "Contact (imported)", value: "contact" },
       ],
     },
+    subscriberGroupsField,
     rowActionsField,
   ],
 };

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { audienceFields } from "@/lib/subscriber-groups";
 import {
   holdStaffPublishForReview,
   notifyAdminsOnReviewRequest,
@@ -110,32 +111,7 @@ export const Blogs: CollectionConfig = {
           "Untick to publish without emailing anyone.",
       },
     },
-    {
-      name: "sendTo",
-      label: "Send to",
-      type: "radio",
-      defaultValue: "all",
-      options: [
-        { label: "All subscribers", value: "all" },
-        { label: "Only selected subscribers", value: "selected" },
-      ],
-      admin: {
-        position: "sidebar",
-        condition: (data) => Boolean(data?.sendToSubscribers),
-      },
-    },
-    {
-      name: "selectedSubscribers",
-      type: "relationship",
-      relationTo: "subscribers",
-      hasMany: true,
-      admin: {
-        position: "sidebar",
-        condition: (data) =>
-          Boolean(data?.sendToSubscribers && data?.sendTo === "selected"),
-        description: "Choose who receives it.",
-      },
-    },
+    ...audienceFields((data) => Boolean(data?.sendToSubscribers)),
     rowActionsField,
     ...stageFields,
     ...sendStatusFields,

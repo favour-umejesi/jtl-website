@@ -45,6 +45,8 @@ type SendOnceConfig = {
   /** Whether publishing this document should email it at all. Default: always. */
   shouldSend?: (doc: Record<string, unknown>) => boolean;
   subject: (doc: Record<string, unknown>) => string;
+  /** Optional CC / BCC addresses copied on every email. */
+  copies?: (doc: Record<string, unknown>) => { cc?: string[]; bcc?: string[] };
   /** Builds the per-recipient renderer once per send. */
   prepare: (doc: Record<string, unknown>, payload: Payload) => Promise<Render>;
   /** What the status note tells editors to do again, e.g. "Publish". */
@@ -188,6 +190,7 @@ export function sendOnce(config: SendOnceConfig): {
         subject,
         render,
         logLabel,
+        ...config.copies?.(doc),
       });
 
       if (failed.length === recipients.length) {

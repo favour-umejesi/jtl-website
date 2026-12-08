@@ -1,5 +1,7 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, Field } from "payload";
 import { MAILING_LIST_GROUP } from "@/lib/admin-groups";
+import { audienceFields } from "@/lib/subscriber-groups";
+import { parseEmailList, validateEmailList } from "@/lib/subscriber-mailer";
 import {
   buildCustomEmailArgs,
   DEFAULT_GREETING,
@@ -20,6 +22,11 @@ import { rowActionsField, trashForAllDeleteForAdmins } from "@/lib/trash";
 const customEmailSend = sendOnce({
   slug: "emails",
   subject: (doc) => String(doc.subject ?? ""),
+  // CC/BCC only apply to "Only selected subscribers" (see copyFields).
+  copies: (doc) =>
+    doc.sendTo === "selected"
+      ? { cc: parseEmailList(doc.cc), bcc: parseEmailList(doc.bcc) }
+      : {},
   prepare: async (doc, payload) => {
     const args = await buildCustomEmailArgs(doc, payload);
     return (sub, unsub) =>
@@ -27,6 +34,39 @@ const customEmailSend = sendOnce({
   },
   retryVerb: "Send email",
 });
+
+/**
+ * CC / BCC boxes. Every subscriber gets their own email, so a copied address
+ * receives one copy per recipient — hence only for "Only selected
+ * subscribers". A duplicate starts with them empty, so resending to the
+ * subscribers a send missed doesn't copy everyone again.
+ */
+const copyField = (name: "cc" | "bcc", label: string, description: string): Field => ({
+  name,
+  label,
+  type: "text",
+  validate: (value: unknown, { siblingData }: { siblingData: unknown }) => {
+    if (!parseEmailList(value).length) return true;
+    if ((siblingData as { sendTo?: string })?.sendTo !== "selected")
+      return `${label} only works with “Only selected subscribers”. Clear it or change “Send to”.`;
+    return validateEmailList(value);
+  },
+  hooks: { beforeDuplicate: [() => null] },
+  admin: {
+    position: "sidebar",
+    condition: (data) => data?.sendTo === "selected" || Boolean(data?.[name]),
+    description,
+  },
+});
+
+const copyFields: Field[] = [
+  copyField(
+    "cc",
+    "CC",
+    "Optional. Addresses to copy, separated by commas. They get a copy of each email sent, one per selected subscriber.",
+  ),
+  copyField("bcc", "BCC", "Optional. Like CC, but hidden from the recipients."),
+];
 
 /**
  * Custom emails: one-off messages to the mailing list (announcements, event
@@ -127,32 +167,8 @@ export const Emails: CollectionConfig = {
         },
       },
     },
-    {
-      name: "sendTo",
-      label: "Send to",
-      type: "radio",
-      defaultValue: "all",
-      options: [
-        { label: "All subscribers", value: "all" },
-        { label: "Only selected subscribers", value: "selected" },
-      ],
-      admin: { position: "sidebar" },
-    },
-    {
-      name: "selectedSubscribers",
-      type: "relationship",
-      relationTo: "subscribers",
-      hasMany: true,
-      validate: (value, { siblingData }) =>
-        (siblingData as { sendTo?: string })?.sendTo !== "selected" ||
-        (Array.isArray(value) && value.length > 0) ||
-        "Pick at least one subscriber, or choose “All subscribers”.",
-      admin: {
-        position: "sidebar",
-        condition: (data) => data?.sendTo === "selected",
-        description: "Choose who receives it.",
-      },
-    },
+    ...audienceFields(),
+    ...copyFields,
     rowActionsField,
     ...stageFields,
     ...sendStatusFields,
