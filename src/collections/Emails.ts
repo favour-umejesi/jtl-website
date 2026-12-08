@@ -1,6 +1,7 @@
 import type { CollectionConfig, Field } from "payload";
 import { MAILING_LIST_GROUP } from "@/lib/admin-groups";
 import { audienceFields } from "@/lib/subscriber-groups";
+import { loadReportAttachment, reportAttachmentField } from "@/lib/report-attachment";
 import { parseEmailList, validateEmailList } from "@/lib/subscriber-mailer";
 import {
   buildCustomEmailArgs,
@@ -22,6 +23,7 @@ import { rowActionsField, trashForAllDeleteForAdmins } from "@/lib/trash";
 const customEmailSend = sendOnce({
   slug: "emails",
   subject: (doc) => String(doc.subject ?? ""),
+  attachments: loadReportAttachment,
   // CC/BCC only apply to "Only selected subscribers" (see copyFields).
   copies: (doc) =>
     doc.sendTo === "selected"
@@ -169,6 +171,7 @@ export const Emails: CollectionConfig = {
     },
     ...audienceFields(),
     ...copyFields,
+    reportAttachmentField(),
     rowActionsField,
     ...stageFields,
     ...sendStatusFields,

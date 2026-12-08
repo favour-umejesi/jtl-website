@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { audienceFields } from "@/lib/subscriber-groups";
+import { loadReportAttachment, reportAttachmentField } from "@/lib/report-attachment";
 import {
   holdStaffPublishForReview,
   notifyAdminsOnReviewRequest,
@@ -17,6 +18,7 @@ const newsletterSend = sendOnce({
   slug: "blogs",
   shouldSend: (doc) => Boolean(doc.sendToSubscribers),
   subject: (doc) => String(doc.title ?? ""),
+  attachments: loadReportAttachment,
   prepare: async (doc, payload) => {
     const args = await buildNewsletterArgs(doc, payload);
     return (_sub, unsub) => renderNewsletterEmail({ ...args, unsubscribeUrl: unsub });
@@ -112,6 +114,7 @@ export const Blogs: CollectionConfig = {
       },
     },
     ...audienceFields((data) => Boolean(data?.sendToSubscribers)),
+    reportAttachmentField((data) => Boolean(data?.sendToSubscribers)),
     rowActionsField,
     ...stageFields,
     ...sendStatusFields,

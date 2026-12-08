@@ -14,6 +14,7 @@ import {
   type AudienceDoc,
   type Recipient,
 } from "./subscriber-mailer";
+import type { EmailAttachment } from "./report-attachment";
 
 /**
  * "Emailed once, then locked" — shared by Newsletters (Blogs.ts) and Custom
@@ -47,6 +48,8 @@ type SendOnceConfig = {
   subject: (doc: Record<string, unknown>) => string;
   /** Optional CC / BCC addresses copied on every email. */
   copies?: (doc: Record<string, unknown>) => { cc?: string[]; bcc?: string[] };
+  /** Files attached to every email, loaded once per send. Throwing stops the send. */
+  attachments?: (doc: Record<string, unknown>, payload: Payload) => Promise<EmailAttachment[]>;
   /** Builds the per-recipient renderer once per send. */
   prepare: (doc: Record<string, unknown>, payload: Payload) => Promise<Render>;
   /** What the status note tells editors to do again, e.g. "Publish". */
@@ -183,6 +186,22 @@ export function sendOnce(config: SendOnceConfig): {
         return;
       }
 
+      // Load attachments before anyone is emailed: if one can't be loaded,
+      // nobody gets an email that mentions a missing attachment.
+      let attachments: EmailAttachment[] = [];
+      try {
+        attachments = (await config.attachments?.(doc, payload)) ?? [];
+      } catch (err) {
+        payload.logger.error({ err }, `${logLabel} attachment could not be loaded`);
+        await release(
+          payload,
+          id,
+          `Not sent. The attached camp report couldn’t be loaded. Click ${retryVerb} to try again, or remove the attachment.`,
+          req,
+        );
+        return;
+      }
+
       const render = await config.prepare(doc, payload);
       const failed = await sendToSubscribers({
         payload,
@@ -190,6 +209,7 @@ export function sendOnce(config: SendOnceConfig): {
         subject,
         render,
         logLabel,
+        attachments,
         ...config.copies?.(doc),
       });
 

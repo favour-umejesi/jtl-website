@@ -94,7 +94,7 @@ export default async function ReportPage({ params }: Args) {
                 <Social instagram={report.instagramUrl} linkedin={report.linkedinUrl} />
               </div>
               {report.deck && (
-                <p className="text-xl font-medium leading-normal text-ink md:text-2xl md:leading-[1.45]">
+                <p className="text-[19px] font-medium leading-[1.45] text-ink md:text-2xl">
                   {report.deck}
                 </p>
               )}
@@ -153,7 +153,8 @@ export default async function ReportPage({ params }: Args) {
 }
 
 function Body({ report }: { report: Report }) {
-  const text = "space-y-5 text-[15px] leading-[1.75] text-ink-soft";
+  // 16px on phones (comfortable to read at arm's length), 15px on wide screens.
+  const text = "space-y-5 text-base leading-[1.7] text-ink-soft md:text-[15px] md:leading-[1.75]";
   if (report.body) {
     return (
       <div

@@ -399,7 +399,9 @@ function useRenderedPage(
       const p = await doc.getPage(page);
       if (cancelled) return;
       const base = p.getViewport({ scale: 1 });
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Up to 3x so text stays sharp on phone screens (most are 3x); the
+      // full-screen view caps at 2x, where pages are already drawn large.
+      const dpr = Math.min(window.devicePixelRatio || 1, cssWidth > 900 ? 2 : 3);
       const viewport = p.getViewport({ scale: (cssWidth / base.width) * dpr });
       // Draw off-screen first so the old page stays up until the new one is ready.
       const off = document.createElement("canvas");

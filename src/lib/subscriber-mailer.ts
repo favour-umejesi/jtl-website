@@ -1,4 +1,5 @@
 import type { Payload } from "payload";
+import type { EmailAttachment } from "./report-attachment";
 import { unsubscribeUrl } from "./unsubscribe";
 
 /**
@@ -11,6 +12,7 @@ import { unsubscribeUrl } from "./unsubscribe";
 
 /** How many individual emails to hand to SMTP at once. */
 const SEND_CONCURRENCY = 8;
+const ATTACHMENT_CONCURRENCY = 3;
 
 export type Recipient = { id: number | string; email: string; name?: string };
 
@@ -102,11 +104,14 @@ export async function sendToSubscribers({
   logLabel,
   cc = [],
   bcc = [],
+  attachments = [],
 }: {
   payload: Payload;
   /** Copied on every email (CC / BCC). The recipient themself is never copied. */
   cc?: string[];
   bcc?: string[];
+  /** Files attached to every email, loaded once by the caller. */
+  attachments?: EmailAttachment[];
   recipients: Recipient[];
   subject: string;
   render: (recipient: Recipient, unsubscribeUrl: string) => string;
@@ -114,9 +119,12 @@ export async function sendToSubscribers({
   logLabel: string;
 }): Promise<string[]> {
   const failed: string[] = [];
-  for (let i = 0; i < recipients.length; i += SEND_CONCURRENCY) {
+  // Each email with a report attached is ~11 MB: send fewer at once so Gmail
+  // doesn't turn away a burst of large uploads ("try again later").
+  const batch = attachments.length ? ATTACHMENT_CONCURRENCY : SEND_CONCURRENCY;
+  for (let i = 0; i < recipients.length; i += batch) {
     await Promise.all(
-      recipients.slice(i, i + SEND_CONCURRENCY).map(async (sub) => {
+      recipients.slice(i, i + batch).map(async (sub) => {
         const unsub = unsubscribeUrl(sub.id, sub.email);
         const copies = copiesFor(sub.email, cc, bcc);
         try {
@@ -125,6 +133,7 @@ export async function sendToSubscribers({
             subject,
             html: render(sub, unsub),
             ...copies,
+            ...(attachments.length ? { attachments } : {}),
             // The one-click unsubscribe headers act for the recipient. Leave
             // them off an email that is copied to others, so a CC'd person's
             // mail app can't offer to unsubscribe the recipient. The footer
