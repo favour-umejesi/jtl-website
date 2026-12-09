@@ -220,7 +220,9 @@ export function sendOnce(config: SendOnceConfig): {
         await release(
           payload,
           id,
-          `Not sent. Nobody received it. Click ${retryVerb} to try again.`,
+          failed.loginRefused
+            ? `Not sent. Gmail refused the website’s email login, so no emails could go out. The Gmail app password (SMTP_PASS) needs to be replaced; then click ${retryVerb} again.`
+            : `Not sent. Nobody received it. Click ${retryVerb} to try again.`,
           req,
         );
         return;

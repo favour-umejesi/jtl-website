@@ -114,7 +114,9 @@ export function validateEmailList(value: unknown): true | string {
  * One email per subscriber (not BCC) so each footer carries that person's own
  * unsubscribe link and one-click headers. `render` builds the HTML for one
  * recipient. Returns the addresses whose send failed; failures are logged,
- * not thrown.
+ * not thrown. `loginRefused` is set when the mail server rejected the
+ * site's email login (e.g. a revoked Gmail app password), so the cause can
+ * be shown to editors.
  */
 export async function sendToSubscribers({
   payload,
@@ -137,8 +139,9 @@ export async function sendToSubscribers({
   render: (recipient: Recipient, unsubscribeUrl: string) => string;
   /** Prefix for log lines, e.g. `blogs: "Title"` */
   logLabel: string;
-}): Promise<string[]> {
+}): Promise<string[] & { loginRefused: boolean }> {
   const failed: string[] = [];
+  let loginRefused = false;
   // Each email with a report attached is ~11 MB: send fewer at once so Gmail
   // doesn't turn away a burst of large uploads ("try again later").
   const batch = attachments.length ? ATTACHMENT_CONCURRENCY : SEND_CONCURRENCY;
@@ -169,12 +172,13 @@ export async function sendToSubscribers({
           });
         } catch (err) {
           failed.push(sub.email);
+          if ((err as { code?: string })?.code === "EAUTH") loginRefused = true;
           payload.logger.error({ err }, `${logLabel} failed to send to ${sub.email}`);
         }
       }),
     );
   }
-  return failed;
+  return Object.assign(failed, { loginRefused });
 }
 
 function copiesFor(to: string, cc: string[], bcc: string[]) {

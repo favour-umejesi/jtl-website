@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { Container } from "@/components/ui/Container";
 import { MetaLine } from "@/components/ui/MetaLine";
+import { ScrollToLink } from "@/components/ui/ScrollToLink";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { IconChevronDown, IconChevronLeft, IconInstagram, IconLinkedin } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/motion";
@@ -62,13 +63,13 @@ export default async function ReportPage({ params }: Args) {
             </h1>
             <MetaLine parts={[report.publishedDate, "Camp Report"]} />
             {/* Jumps straight to the report's pages further down. */}
-            <a
-              href="#camp-report"
+            <ScrollToLink
+              targetId="camp-report"
               className="group inline-flex items-center gap-1.5 text-sm font-semibold text-purple hover:text-ink"
             >
               <span className="underline decoration-1 underline-offset-4">Scroll down to camp report</span>
               <IconChevronDown className="size-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
+            </ScrollToLink>
           </Reveal>
         </Container>
       </section>
