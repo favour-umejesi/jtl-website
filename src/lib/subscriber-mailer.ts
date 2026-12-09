@@ -20,10 +20,17 @@ export type Recipient = { id: number | string; email: string; name?: string };
 export type AudienceDoc = {
   sendTo?: unknown;
   sendToGroups?: unknown;
-  selectedSubscribers?:
-    | ({ id?: number | string } | number | string)[]
-    | null;
+  selectedSubscribers?: SubscriberRefs;
+  /** People removed from a group audience, who must not receive it. */
+  leaveOut?: SubscriberRefs;
 };
+
+type SubscriberRefs = ({ id?: number | string } | number | string)[] | null;
+
+const refIds = (refs: SubscriberRefs | undefined) =>
+  (refs ?? [])
+    .map((s) => (typeof s === "object" ? s?.id : s))
+    .filter((id): id is number | string => id != null);
 
 /**
  * Everyone on the list, everyone in the chosen groups, everyone except the
@@ -42,6 +49,12 @@ export async function resolveRecipients(
   let excluded = new Set<string>();
   const excludedEmails = new Set<string>();
   let where = undefined;
+  // "Leave out": people removed by hand from the chosen audience. Not used
+  // with "Only selected subscribers", where you just unpick them instead.
+  const leftOut =
+    doc.sendTo === "selected"
+      ? []
+      : refIds(doc.leaveOut).map(String);
   if (doc.sendTo === "allExcept") {
     if (!chosenGroups.length) return [];
     const { docs } = await payload.find({
@@ -54,9 +67,7 @@ export async function resolveRecipients(
     // Two records can share an address: leave the address out too.
     for (const s of docs) excludedEmails.add(String(s.email ?? "").trim().toLowerCase());
   } else if (doc.sendTo === "selected") {
-    const ids = (doc.selectedSubscribers ?? [])
-      .map((s) => (typeof s === "object" ? s.id : s))
-      .filter((id): id is number | string => id != null);
+    const ids = refIds(doc.selectedSubscribers);
     if (!ids.length) return [];
     where = { id: { in: ids } };
   } else if (doc.sendTo === "groups") {
@@ -69,6 +80,19 @@ export async function resolveRecipients(
     pagination: false,
     depth: 0,
   });
+  if (leftOut.length) {
+    const { docs: removed } = await payload.find({
+      collection: "subscribers",
+      where: { id: { in: leftOut } },
+      pagination: false,
+      depth: 0,
+    });
+    for (const s of removed) {
+      excluded.add(String(s.id));
+      excludedEmails.add(String(s.email ?? "").trim().toLowerCase());
+    }
+    for (const id of leftOut) excluded.add(id);
+  }
   // One email per address, even if a query join returns a subscriber twice
   // (e.g. one who is in two of the chosen groups).
   const seen = new Set<string>();

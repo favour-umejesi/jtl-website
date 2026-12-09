@@ -22,6 +22,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { StageCell as StageCell_4e8cff71aec084aa12098015448284c5 } from '../../../components/admin/StageStatus'
 import { StageField as StageField_4e8cff71aec084aa12098015448284c5 } from '../../../components/admin/StageStatus'
 import { PreviewLinkButton as PreviewLinkButton_28d66b5f8574115783853b544b46f2d2 } from '../../../components/admin/PreviewLinkButton'
+import { RecipientsField as RecipientsField_d5570f1f322e8189030fd54f542e8929 } from '../../../components/admin/RecipientsField'
 import { EmailPreviewField as EmailPreviewField_74f6271ef42ca2e98f1496ac6fa1a170 } from '../../../components/admin/EmailPreviewField'
 import { PublishButton as PublishButton_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -52,6 +53,7 @@ export const importMap = {
   "/components/admin/StageStatus#StageCell": StageCell_4e8cff71aec084aa12098015448284c5,
   "/components/admin/StageStatus#StageField": StageField_4e8cff71aec084aa12098015448284c5,
   "/components/admin/PreviewLinkButton#PreviewLinkButton": PreviewLinkButton_28d66b5f8574115783853b544b46f2d2,
+  "/components/admin/RecipientsField#RecipientsField": RecipientsField_d5570f1f322e8189030fd54f542e8929,
   "/components/admin/EmailPreviewField#EmailPreviewField": EmailPreviewField_74f6271ef42ca2e98f1496ac6fa1a170,
   "@payloadcms/ui#PublishButton": PublishButton_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1

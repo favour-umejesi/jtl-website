@@ -80,5 +80,32 @@ export function audienceFields(
         description: "Choose who receives it.",
       },
     },
+    {
+      // Filled by the "Remove" buttons in the list below, or picked here.
+      name: "leaveOut",
+      label: "Leave out",
+      type: "relationship",
+      relationTo: "subscribers",
+      hasMany: true,
+      admin: {
+        position: "sidebar",
+        condition: (data) => show(data) && data?.sendTo !== "selected",
+        description:
+          "People who won’t receive it, even though they’re in the audience above. Click × to put someone back.",
+      },
+    },
+    {
+      // "Who will receive it": the full list, with a Remove button each.
+      name: "recipients",
+      type: "ui",
+      admin: {
+        position: "sidebar",
+        disableListColumn: true,
+        condition: (data) => show(data),
+        components: {
+          Field: "/components/admin/RecipientsField#RecipientsField",
+        },
+      },
+    },
   ];
 }

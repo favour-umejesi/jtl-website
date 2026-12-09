@@ -7,6 +7,7 @@ import { MAILING_LIST_GROUP } from "@/lib/admin-groups";
 import { subscriberGroupsField } from "@/lib/subscriber-groups";
 import { rowActionsField, trashForAllDeleteForAdmins } from "@/lib/trash";
 import { unsubscribeUrl } from "@/lib/unsubscribe";
+import { resolveRecipients, type AudienceDoc } from "@/lib/subscriber-mailer";
 
 /**
  * Mailing-list subscribers. Newsletters (Blogs.ts) and custom emails
@@ -29,6 +30,33 @@ export const Subscribers: CollectionConfig = {
     description:
       "Everyone who receives Newsletters and Custom Emails. Website signups are added automatically. Delete a subscriber to unsubscribe them.",
   },
+  endpoints: [
+    {
+      // POST /api/subscribers/audience: who a newsletter or custom email would
+      // go to with these "Send to" settings, for the "Who will receive it"
+      // list in the admin (src/components/admin/RecipientsField.tsx). Uses
+      // the same lookup as the real send, so the list matches it exactly.
+      path: "/audience",
+      method: "post",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Sign in first." }, { status: 401 });
+        const body = ((await req.json?.().catch(() => null)) ?? {}) as AudienceDoc;
+        const recipients = await resolveRecipients(
+          {
+            sendTo: body.sendTo,
+            sendToGroups: body.sendToGroups,
+            selectedSubscribers: body.selectedSubscribers,
+            leaveOut: body.leaveOut,
+          },
+          req.payload,
+        );
+        return Response.json(
+          { recipients },
+          { headers: { "Cache-Control": "private, no-store" } },
+        );
+      },
+    },
+  ],
   hooks: {
     afterChange: [
       // Confirmation email for new website signups: affirms the subscription
